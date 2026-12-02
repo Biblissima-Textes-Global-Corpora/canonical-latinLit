@@ -2,7 +2,7 @@
 
 The XSL is not applied to the repository: each edition is transformed into a temporary copy.
 
-    pip install saxonche lxml pytest dapytains==1.0.0rc4
+    pip install saxonche lxml pytest dapytains==1.0.0rc5
     pytest tests/                       # whole corpus (about 5 minutes: Dapytains reference check)
     pytest tests/ -k "quirks"           # fixture only
     CLLG_FILES=phi0690 pytest tests/    # only the editions whose path contains the string

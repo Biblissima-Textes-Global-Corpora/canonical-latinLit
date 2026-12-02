@@ -40,7 +40,7 @@
         </fileDesc>
         <encodingDesc>
                 <refsDecl n="default" default="true">
-<citeStructure unit="section" match="/TEI/text/body//milestone[@unit='section']" use="@n"/>
+<citeStructure unit="section" match="/TEI/text/body//dap:self-closing(milestone[@unit='section'])" use="@n"/>
                 </refsDecl>
 </encodingDesc>
         <profileDesc>

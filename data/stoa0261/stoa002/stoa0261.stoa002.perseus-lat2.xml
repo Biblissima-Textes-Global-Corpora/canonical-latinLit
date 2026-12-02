@@ -47,7 +47,7 @@
 <refsDecl n="default" default="true">
 <citeStructure match="/TEI/text/body/div/div[@subtype='book']" use="@n" unit="book">
               <citeStructure match="div[@subtype='letter']" use="@n" unit="letter" delim="." n="chunk">
-                <citeStructure match="milestone[@unit='section']" use="@n" unit="section" delim="."/>
+                <citeStructure match="dap:self-closing(milestone[@unit='section'])" use="@n" unit="section" delim="."/>
               </citeStructure>
             </citeStructure>
         </refsDecl>

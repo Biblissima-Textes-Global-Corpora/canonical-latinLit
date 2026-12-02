@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Dapytains
-        run: pip install dapytains==1.0.0rc4 lxml
+        run: pip install dapytains==1.0.0rc5 lxml
       # authors.tsv lint, every edition converted, canonical-latinLit.xml up to date, every resource loads with refs
       - name: Check
         run: python scripts/check_catalog.py --workers 4

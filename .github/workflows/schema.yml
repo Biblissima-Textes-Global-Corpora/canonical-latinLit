@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install saxonche lxml pytest dapytains==1.0.0rc4
+        run: pip install saxonche lxml pytest dapytains==1.0.0rc5
       # xsl/cllg-tei-fixup.xsl is applied to temporary copies: validity (RelaxNG + CLLG Schematron rules),
       # text unchanged, citations unchanged (Dapytains), idempotence.
       - name: Test
