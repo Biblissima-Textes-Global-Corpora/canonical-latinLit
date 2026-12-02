@@ -27,11 +27,14 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = ROOT / "canonical-latinLit.xml"
+import corpus
+
+CFG = corpus.load()
+OUT = ROOT / CFG["catalog"]
 DC = "http://purl.org/dc/terms/"
 BIBLISSIMA_NS = "https://textes.biblissima.fr"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
-BASE = "urn:cts:latinLit"
+BASE = f"urn:cts:{CFG['namespace']}"
 
 
 def local(el):
@@ -149,7 +152,7 @@ def build():
                 members[owner][urn] = w
 
     root = etree.Element("collection", identifier=BASE, nsmap={"dcterms": DC, "biblissima": BIBLISSIMA_NS})
-    child(root, "title", "Canonical Latin Literature (Perseus latinLit, Dapytains edition)")
+    child(root, "title", CFG["catalog_title"])
     top = child(root, "members")
     seen = set()
     for r in sorted(rows, key=lambda r: sortkey(r["fr_name"] or r["groupname"])):

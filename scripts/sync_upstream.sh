@@ -8,11 +8,12 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-UPSTREAM_URL="${UPSTREAM_URL:-https://github.com/PerseusDL/canonical-latinLit}"
+PY="${PYTHON:-python}"
+UPSTREAM_URL="${UPSTREAM_URL:-$($PY scripts/corpus.py upstream)}"
 UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-master}"
 BASE_BRANCH="${BASE_BRANCH:-master}"
-PY="${PYTHON:-python}"
 BRANCH="upstream-sync/$(date +%F)"
+CATALOG_FILE="$($PY scripts/corpus.py catalog)"
 
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "$UPSTREAM_URL"
 git fetch --quiet upstream "$UPSTREAM_BRANCH"
@@ -28,8 +29,8 @@ if ! git merge --no-edit "upstream/$UPSTREAM_BRANCH"; then
   # files we own (README, workflows, registry, scripts, catalog) keep our side.
   for f in $(git diff --name-only --diff-filter=U); do
     case "$f" in
-      data/*|canonical-latinLit.tracking.json) git checkout --theirs -- "$f"; git add "$f" ;;
-      README.md|.github/*|scripts/*|authors*.tsv|canonical-latinLit.xml|.gitignore) git checkout --ours -- "$f"; git add "$f" ;;
+      data/*|*.tracking.json) git checkout --theirs -- "$f"; git add "$f" ;;
+      README.md|.github/*|scripts/*|authors*.tsv|$CATALOG_FILE|corpus.json|.gitignore) git checkout --ours -- "$f"; git add "$f" ;;
       *) echo "unresolved conflict in $f, needs a human" >&2; git merge --abort; exit 2 ;;
     esac
   done
@@ -40,7 +41,7 @@ fi
 git diff --name-only --diff-filter=D "$BASE_BRANCH"..."upstream/$UPSTREAM_BRANCH" -- data | xargs -r git rm -q --ignore-unmatch
 
 CATALOG_DATA="${CATALOG_DATA:-${RUNNER_TEMP:-/tmp}/catalog_data}"
-[ -d "$CATALOG_DATA" ] || git clone -q --depth 1 https://github.com/PerseusDL/catalog_data "$CATALOG_DATA"
+[ -d "$CATALOG_DATA" ] || git clone -q --depth 1 "$($PY scripts/corpus.py catalog_data)" "$CATALOG_DATA"
 
 $PY scripts/p4_to_p5.py data || true                  # failures are reported by check_catalog.py below
 $PY scripts/refs_to_citestructure.py data || true      # exits 1 for files that need manual work; they are reported in the PR
@@ -63,4 +64,4 @@ if [ "${DRY_RUN:-0}" = 1 ]; then
   echo "DRY_RUN: branch $BRANCH left local; PR body:"; cat pr-body.md; exit 0
 fi
 git push -q -u origin "$BRANCH"
-gh pr create --base "$BASE_BRANCH" --head "$BRANCH" --title "Sync with PerseusDL/canonical-latinLit ($(date +%F))" --body-file pr-body.md
+gh pr create --base "$BASE_BRANCH" --head "$BRANCH" --title "Sync with upstream ($(date +%F))" --body-file pr-body.md

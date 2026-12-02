@@ -58,7 +58,7 @@ def check_catalog_file():
     import build_collections as B
     xml, _ = B.build()
     if not B.OUT.exists() or B.OUT.read_text(encoding="utf-8") != xml:
-        return ["canonical-latinLit.xml is out of date (run scripts/build_collections.py)"]
+        return [f"{B.OUT.name} is out of date (run scripts/build_collections.py)"]
     return []
 
 
@@ -72,7 +72,8 @@ def load_one(path):
 
 def check_dapytains(workers):
     from dapytains.metadata.xml_parser import parse
-    catalog, _ = parse(str(ROOT / "canonical-latinLit.xml"))
+    import build_collections as B
+    catalog, _ = parse(str(B.OUT))
     files = sorted(o.filepath for o in catalog.objects.values() if o.resource)
     errors = [f"{o.identifier}: file missing" for o in catalog.objects.values() if o.resource and not Path(o.filepath).exists()]
 
@@ -97,7 +98,8 @@ def main():
     errors = check_registry()
     errors += check_catalog_file()
     import re
-    cat = (ROOT / "canonical-latinLit.xml").read_text(encoding="utf-8")
+    import build_collections as B
+    cat = B.OUT.read_text(encoding="utf-8")
     files = re.findall(r'filepath="([^"]+)"', cat)
     errors += check_citestructure([ROOT / f for f in files])
     if not args.skip_load:

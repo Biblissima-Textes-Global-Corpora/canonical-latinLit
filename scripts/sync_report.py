@@ -24,7 +24,9 @@ def main():
     new_dirs = sorted({c[-1].split("/")[1] for c in changes if c[0].startswith("A") and c[-1].count("/") == 2 and c[-1].endswith("__cts__.xml")})
     rows = list(csv.DictReader(open(ROOT / "authors.tsv", encoding="utf-8"), delimiter="\t"))
     todo = [r for r in rows if r["review"] or (r["kind"] == "author" and not r["biblissima"])]
-    out = ["Automated sync with [PerseusDL/canonical-latinLit](https://github.com/PerseusDL/canonical-latinLit).", ""]
+    import corpus
+    up = corpus.load()["upstream"]
+    out = [f"Automated sync with [{up.split('github.com/')[-1]}]({up}).", ""]
     out += ["## Upstream changes", f"- {kinds.get('A', 0)} files added, {kinds.get('M', 0)} modified, {kinds.get('D', 0)} deleted under `data/`",
             f"- {len(tei)} of them are Latin editions (re-converted: P4→P5, `citeStructure` from `cRefPattern`)", ""]
     if new_dirs:

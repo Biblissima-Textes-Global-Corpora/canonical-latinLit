@@ -33,7 +33,9 @@ MADS = "{http://www.loc.gov/mads/v2}"
 COLUMNS = ["dirs", "groupname", "kind", "pseudo_of", "qid", "biblissima", "viaf", "lccn", "fr_name", "la_name",
            "merge_key", "merged_id", "method", "review", "perseus_urn", "works"]
 # Collections that are neither an author nor a pseudo-author: fr names by hand, never merged.
-COLLECTIVE = {"Appendix Vergiliana": "Appendix Vergiliana", "Scriptores Historiae Augustae": "Histoire Auguste"}
+import corpus
+
+COLLECTIVE = corpus.load()["collective"]
 
 
 # ---------------------------------------------------------------- Perseus catalog_data
@@ -79,8 +81,8 @@ def parse_mads(path):
             out["lccn"] = re.sub(r"\s+", "", v)
         elif ty == "citeurn":
             out["urn"] = v
-        elif ty == "phi" and re.fullmatch(r"\d+", v):
-            out["ids"].append(f"phi{int(v):04d}")
+        elif ty in ("phi", "tlg") and re.fullmatch(r"\d+", v):
+            out["ids"].append(f"{ty}{int(v):04d}")
         elif ty in ("stoa author", "stoa") and re.fullmatch(r"stoa\d{4}", v):
             out["ids"].append(v)
     for v in t.iter(f"{MADS}variant"):
