@@ -18,7 +18,7 @@ jobs:
       - name: Install HookTest
         run: |
           python -m pip install --upgrade pip
-          pip install git+https://github.com/cllg-project/hooktest.git
+          pip install hooktest==2.0.0rc0 dapytains==1.0.0rc5
       # Validates canonical-latinLit.xml against the collection schema, then every resource it lists
       # (TEI, citeStructure, references).
       - name: Run HookTest
