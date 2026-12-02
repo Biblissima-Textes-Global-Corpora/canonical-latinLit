@@ -71,7 +71,7 @@
               <citeStructure match="/TEI/text/body/div//l" use="@n" unit="line" />
             </refsDecl>
             <refsDecl n="card">
-<citeStructure unit="card" use="@n" match="/TEI/text/body/milestone[@unit='card']" n="chunk"/>
+<citeStructure unit="card" use="@n" match="/TEI/text/body/dap:self-closing(milestone[@unit='card'])" n="chunk"/>
             </refsDecl>
 </encodingDesc>
         <profileDesc>
