@@ -46,26 +46,9 @@
       </fileDesc>
       <encodingDesc>
          <editorialDecl><p>Keyboarding</p></editorialDecl>
-         <refsDecl n="CTS">
-            <cRefPattern n="line"
-                         matchPattern="(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']//tei:l[@n='$2'])">
-               <p>This pointer pattern extracts line</p>
-            </cRefPattern>
-            <cRefPattern n="poem"
-                         matchPattern="(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-               <p>This pointer pattern extracts poem</p>
-            </cRefPattern>
-         </refsDecl>
-         <refsDecl n="TEI.2">
-            <refState unit="card"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure unit="poem" delim=":" match="div/div[@subtype='poem']" use="@n">
-                  <citeStructure unit="line" delim="." match="l" use="@n"/>
-                </citeStructure>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div/div" use="@n" unit="poem">
+                <citeStructure match=".//l" use="@n" unit="line" delim="." />
               </citeStructure>
             </refsDecl>
 </encodingDesc>
@@ -80,7 +63,7 @@
       </revisionDesc>
    </teiHeader>
    <text xml:lang="lat">
-      <body xml:base="urn:cts:latinLit:stoa0089.stoa003.perseus-lat2">
+      <body>
          <div xml:lang="lat"
               type="edition">
             <pb n="v.2.p.124"/>                     

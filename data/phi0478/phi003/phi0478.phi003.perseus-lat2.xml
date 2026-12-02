@@ -56,18 +56,8 @@
     </fileDesc>
 
     <encodingDesc>
-      <refsDecl>
-        <refState unit="chapter"/>
-      </refsDecl>
-      <refsDecl n="CTS">
-        <cRefPattern n="section" matchPattern="(\d+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body//tei:seg[@n='$1'])">
-          <p>This citation pattern extracts section</p>
-        </cRefPattern>
-      </refsDecl>
-        <refsDecl xml:id="CTS">
-          <citeStructure match="/TEI/text/body" use="@xml:base">
-            <citeStructure unit="chapter" delim="." match=".//milestone[@unit='chapter']" use="@n"/>
-          </citeStructure>
+        <refsDecl n="default" default="true">
+          <citeStructure match="/TEI/text/body//seg" use="@n" unit="section" />
         </refsDecl>
 </encodingDesc>
 
@@ -94,7 +84,7 @@
   </teiHeader>
 
   <text xml:lang="lat">
-    <body xml:base="urn:cts:latinLit:phi0478.phi003.perseus-lat2">
+    <body>
       <div type="edition" xml:lang="lat">
       <head>Q. TVLLI CICERONIS COMMENTARIOLVM PETITIONIS CONSVLATVS AD M. FRATREM</head>
       <div type="textpart" subtype="opener">

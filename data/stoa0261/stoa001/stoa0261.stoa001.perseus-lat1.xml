@@ -1,9 +1,6 @@
-<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Guidelines/DTD/tei2.dtd" [
-<!ENTITY % TEI.XML "INCLUDE">
-<!ENTITY % PersProse PUBLIC "-//Perseus P4//DTD Perseus Prose//EN" "http://www.perseus.tufts.edu/DTD/1.0/PersProse.dtd" >
-%PersProse;
-]>
-<TEI.2>
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
     <fileDesc>
       <titleStmt>
@@ -44,17 +41,10 @@
     </fileDesc>
 
     <encodingDesc>
-<refsDecl doctype="TEI.2">
-<state unit="poem"/>
-<state unit="section"/>
-</refsDecl>
-
-        <refsDecl xml:id="CTS">
-          <citeStructure match="/TEI/text/body" use="@xml:base">
-            <citeStructure match="div1[@type='poem']" use="@n" unit="poem" delim=":" n="chunk">
-              <citeStructure match="l | div2[@type='section']" use="@n" unit="line" delim="."/>
+<refsDecl n="default" default="true">
+<citeStructure match="/TEI/text/body/div/div[@subtype='poem']" use="@n" unit="poem" n="chunk">
+              <citeStructure match="(l | div[@subtype='section'])" use="@n" unit="line" delim="."/>
             </citeStructure>
-          </citeStructure>
         </refsDecl>
 </encodingDesc>
 
@@ -70,8 +60,9 @@
 </teiHeader>
 
 <text xml:lang="lat">
-<body xml:base="urn:cts:latinLit:stoa0261.stoa001.perseus-lat1">
-<div1 type="poem" n="1"><head>Praefatio panegyrici dicti Anthemio Augusto bis consuli</head>
+<body>
+<div type="edition" xml:lang="lat">
+<div type="textpart" subtype="poem" n="1"><head>Praefatio panegyrici dicti Anthemio Augusto bis consuli</head>
 
 <l n="1">Cum iuvenem super astra Iovem natura locaret</l>
 <l n="2">susciperetque novus regna vetusta deus,</l>
@@ -117,9 +108,9 @@
 
 
 
-</div1>
+</div>
 
-<div1 type="poem" n="2"><head>Panegyricus </head>
+<div type="textpart" subtype="poem" n="2"><head>Panegyricus </head>
 
 
 <l n="1">Auspicio et numero fasces, Auguste, secundos</l>
@@ -602,7 +593,7 @@
 <l n="340">remus et urna cadunt, veniae tum verba paranti</l>
 
 
-<l n="341"> illa prior: &lsquo;venio viduatam praesule nostro</l>
+<l n="341"> illa prior: ‘venio viduatam praesule nostro</l>
 <l n="342">per te, si placeat, lacrimis inflectere Romam:</l>
 <l n="343">expetat Aurorae partes fastuque remoto</l>
 <l n="344">hoc unum praestet, iam plus dignetur amari,</l>
@@ -666,7 +657,7 @@
 <l n="385">terra vel unda tremant, ut tandem iure recepto</l>
 
 
-<l n="386"> Romula desuetas moderentur classica classes.&rsquo;</l>
+<l n="386"> Romula desuetas moderentur classica classes.’</l>
 <l n="387">Audiit illa pater, simul annuit. itur in urbem,</l>
 <l n="388">continuo videt ipse deam, summissus adorat,</l>
 <l n="389">pectus et exsertam tetigerunt cornua mammam; <pb id="p.42"/></l>
@@ -738,9 +729,9 @@
 
 <l n="436"> hinc Romam liquido venientem tramite cernens</l>
 <l n="437">exsiluit propere et blandis prior orsa loquellis</l>
-<l n="438"><q>quid, caput o mundi,</q> dixit, &lsquo;mea regna revisis?</l>
-<l n="439">quidve iubes?&rsquo; paulum illa silens atque aspera miscens</l>
-<l n="440">mitibus haec coepit: &lsquo;venio (desiste moveri</l>
+<l n="438"><q>quid, caput o mundi,</q> dixit, ‘mea regna revisis?</l>
+<l n="439">quidve iubes?’ paulum illa silens atque aspera miscens</l>
+<l n="440">mitibus haec coepit: ‘venio (desiste moveri</l>
 
 
 <l n="441"> nec multum trepida), non ut mihi pressus Araxes</l>
@@ -846,17 +837,17 @@
 <l n="512">segnis ad insignem sedit cum Cyzicon hostis,</l>
 <l n="513">qui cogente fame cognata cadavera mandens</l>
 <l n="514">vixit morte sua. sed quid mea vota retardo?</l>
-<l n="515">trade magis.&rsquo;</l>
+<l n="515">trade magis.’</l>
 
 
-<l n="516"> Tum pauca refert Tithonia coniunx: &lsquo;duc age, sancta parens, quamquam mihi maximus usus</l>
+<l n="516"> Tum pauca refert Tithonia coniunx: ‘duc age, sancta parens, quamquam mihi maximus usus</l>
 <l n="517">invicti summique ducis, dum mitior exstes</l>
 <l n="518">et non disiunctas melius moderemur habenas.</l>
 <l n="519">nam si forte placet veterum meminisse laborum,</l>
 <l n="520">et qui pro patria vestri pugnaret Iuli,</l>
 
 
-<l n="521"> ut nil plus dicam, prior hinc ego Memnona misi.&rsquo;</l>
+<l n="521"> ut nil plus dicam, prior hinc ego Memnona misi.’</l>
 <l n="522">Finierant; geminas iunxit Concordia partes,</l>
 <l n="523">electo tandem potitur quod principe Roma. <pb id="p.54"/></l>
 <l n="524">nunc aliquos voto simili vel amore, vetustas,</l>
@@ -893,9 +884,9 @@
 
 <l n="546"> quorum gaudentes exceptant verbera malae.</l>
 <l n="547">perge, pater patriae, felix atque omine fausto</l>
-<l n="548">captivos vincture novos absolve vetustos. </l></div1>
+<l n="548">captivos vincture novos absolve vetustos. </l></div>
 
-<div1 type="poem" n="3"><head>ad libellum </head>
+<div type="textpart" subtype="poem" n="3"><head>ad libellum </head>
 
 
 <l n="1">Quid faceret laetas segetes, quod tempus amandum</l>
@@ -914,9 +905,9 @@
 
 
 
-<pb id="p.58"/> </div1>
+<pb id="p.58"/> </div>
 
-<div1 type="poem" n="4"><head>Praefatio panegyrici dicti domino Imperatori Caesari Iulio Valerio Maioriano Augusto </head>
+<div type="textpart" subtype="poem" n="4"><head>Praefatio panegyrici dicti domino Imperatori Caesari Iulio Valerio Maioriano Augusto </head>
 
 
 <l n="1">Tityrus ut quondam patulae sub tegmine fagi</l>
@@ -942,9 +933,9 @@
 
 <l n="16"> nec civem carpam, terra Sabella, tuum.</l>
 <l n="17">res minor ingenio nobis, sed Caesare maior;</l>
-<l n="18">vincant eloquio, dummodo nos domino. <pb id="p.60"/> </l></div1>
+<l n="18">vincant eloquio, dummodo nos domino. <pb id="p.60"/> </l></div>
 
-<div1 type="poem" n="5"><head>Panegyricus </head>
+<div type="textpart" subtype="poem" n="5"><head>Panegyricus </head>
 
 
 <l n="1">Concipe praeteritos, respublica, mente triumphos:</l>
@@ -1025,7 +1016,7 @@
 <l n="55">iam male fecundas in vertice fregit aristas</l>
 
 
-<l n="56"> ac sic orsa loqui: &lsquo;venio pars tertia mundi,</l>
+<l n="56"> ac sic orsa loqui: ‘venio pars tertia mundi,</l>
 <l n="57">infelix felice uno. famula satus olim</l>
 <l n="58">hic praedo et dominis exstinctis barbara dudum</l>
 <l n="59">sceptra tenet tellure mea penitusque fugata</l>
@@ -1146,7 +1137,7 @@
 
 
 <l n="142"> ingreditur, qua strata viri, vocemque furentem</l>
-<l n="143">his rupit: &lsquo;secure iaces, oblite tuorum,</l>
+<l n="143">his rupit: ‘secure iaces, oblite tuorum,</l>
 <l n="144">o piger: et mundo princeps (sic saecula poscunt)</l>
 <l n="145">Maiorianus erit; clamant hoc sidera signis,</l>
 
@@ -1329,7 +1320,7 @@
 <l n="271"> si iubeas utrumque mori; sed necte dolosas</l>
 <l n="272">blanditias uni, ferro tamen iste petatur.</l>
 <l n="273">quid loquor incassum? nihil est quod tanta cavemus:</l>
-<l n="274">ut regnet victurus erit!&rdquo; Commotus in iras</l>
+<l n="274">ut regnet victurus erit!” Commotus in iras</l>
 <l n="275">Aetius sic pauca refert: 4 compesce furentis</l>
 
 
@@ -1436,11 +1427,11 @@
 <l n="346"> bracchia Massylus iactaret nigra natator.</l>
 <l n="347">atque ideo hunc dominum saltem post saecula tanta</l>
 <l n="348">ultorem mihi redde, precor, ne dimicet ultra</l>
-<l n="349">Carthago Italiam contra.&rdquo; Sic fata dolore</l>
+<l n="349">Carthago Italiam contra.” Sic fata dolore</l>
 <l n="350">ingemuit lacrimisque preces adiuvit obortis.</l>
 
 
-<l n="351"> his haec Roma refert: &lsquo;longas succinge querellas,</l>
+<l n="351"> his haec Roma refert: ‘longas succinge querellas,</l>
 <l n="352">o devota mihi: vindex tibi nomine divum</l>
 <l n="353">Maiorianus erit. sed paucis pauca retexam.</l>
 <l n="354">ex quo Theudosius communia iura fugato</l>
@@ -1463,7 +1454,7 @@
 
 <l n="365"> ad bellum per bella venit; nam maximus isse est,</l>
 <l n="366">non pugnasse labor, terimus cur tempora verbis?</l>
-<l n="367">pervenit et vincit.&rsquo; tali sermone peractum</l>
+<l n="367">pervenit et vincit.’ tali sermone peractum</l>
 <l n="368">concilium, verbisque deae famulante metallo</l>
 <l n="369">aurea concordes traxerunt fila sorores.</l>
 <l n="370">Hos me quos cecini Romae Libyaeque labores</l>
@@ -1647,7 +1638,7 @@
 <l n="495">orgia et ad biforem reboat nec tibia flatum;</l>
 
 
-<l n="496"> vix requies, iam &dagger; ponte ligant &dagger; rotat enthea thyrsum</l>
+<l n="496"> vix requies, iam † ponte ligant † rotat enthea thyrsum</l>
 <l n="497">Bassaris et maculis Erythraeae nebridos horrens</l>
 <l n="498">excitat Odrysios ad marcida tympana mystas.</l>
 <l n="499">tu tamen hanc differs poenam, sed sanguinis auctor</l>
@@ -1679,7 +1670,7 @@
 <l n="517"> artatis conclusa viis reptare rigenti</l>
 <l n="518">non poterat revoluta solo: fors unus ab illo <pb id="p.106"/></l>
 <l n="519">agmine, canentem cuius rota triverat Histrum,</l>
-<l n="520">exclamat: &lsquo;gladios malo et sollemne quieta</l>
+<l n="520">exclamat: ‘gladios malo et sollemne quieta</l>
 
 
 <l n="521"> quod frigus de morte venit; mea torpor inerti</l>
@@ -1705,9 +1696,9 @@
 
 <l n="536"> Caesareumque larem luxu torpere perenni</l>
 <l n="537">audieram: dominos nil prodest isse priores</l>
-<l n="538">si rex hic quoque fortis erat.&rsquo; maiora parantem</l>
+<l n="538">si rex hic quoque fortis erat.’ maiora parantem</l>
 <l n="539">dicere de scopulo verbis accendis amaris:</l>
-<l n="540">&lsquo;quisquis es, oppositi metuis qui lubrica clivi,</l>
+<l n="540">‘quisquis es, oppositi metuis qui lubrica clivi,</l>
 
 
 <l n="541"> frange cutem pendentis aquae scalptoque fluento</l>
@@ -1720,7 +1711,7 @@
 <l n="546"> dat? Calais Zetusque mihi, quem ninguida cernis</l>
 <l n="547">calcantem iam dorsa iugi? vos frigora frangunt,</l>
 <l n="548">vos Alpes? iam iam studeam pensare pruinas;</l>
-<l n="549">aestatem sub Syrte dabo.&rsquo; sic agmina voce</l>
+<l n="549">aestatem sub Syrte dabo.’ sic agmina voce</l>
 <l n="550">erigis exemploque levas primusque labores</l>
 
 
@@ -1796,9 +1787,9 @@
 
 <l n="601"> sic Parthus certum fugiat Maurusque timore</l>
 <l n="602">albus eat; sic Susa tremant positisque pharetris</l>
-<l n="603">exarmata tuum circumstent Bactra tribunal. <pb id="p.114"/> </l></div1>
+<l n="603">exarmata tuum circumstent Bactra tribunal. <pb id="p.114"/> </l></div>
 
-<div1 type="poem" n="6"><head>Praefatio panegyrici dicti Avito Augusto </head>
+<div type="textpart" subtype="poem" n="6"><head>Praefatio panegyrici dicti Avito Augusto </head>
 
 
 <l n="1">Pallados armisonae festum dum cantibus ortum</l>
@@ -1809,7 +1800,7 @@
 
 
 <l n="6"> has perhibent laudes laude probasse deam:</l>
-<l n="7">&lsquo;diva, Gigantei fudit quam tempore belli</l>
+<l n="7">‘diva, Gigantei fudit quam tempore belli</l>
 <l n="8">armatus partus vertice dividuo,</l>
 <l n="9">quam neque Deliacis peperit Latona sub antris,</l>
 <l n="10">fixura errantem Cyclada pignoribus,</l>
@@ -1838,7 +1829,7 @@
 
 <l n="26"> Arctoas sueti lambere calce rotas.</l>
 <l n="27">Enceladus patri iacuit fratrique Typhoeus;</l>
-<l n="28">Euboicam hic rupem sustinet, hic Siculam.&rsquo;</l>
+<l n="28">Euboicam hic rupem sustinet, hic Siculam.’</l>
 <l n="29">Hinc sese ad totam genetricem transtulit Orpheus</l>
 <l n="30">et docuit chordas dicere Calliopam.</l>
 
@@ -1850,9 +1841,9 @@
 <l n="35">publicus hic pater est, vovi cui carmen, Avitus:</l>
 
 
-<l n="36"> materia est maior si mihi Musa minor. </l></div1>
+<l n="36"> materia est maior si mihi Musa minor. </l></div>
 
-<div1 type="poem" n="7"><head>Panegyricus </head>
+<div type="textpart" subtype="poem" n="7"><head>Panegyricus </head>
 
 
 <l n="1">Phoebe, peragrato tandem visurus in orbe</l>
@@ -1926,7 +1917,7 @@
 <l n="50">utque pii genibus primum est adfusa Tonantis,</l>
 
 
-<l n="51"> <q>testor, sancte parens,</q> inquit, &lsquo;te numen et illud,</l>
+<l n="51"> <q>testor, sancte parens,</q> inquit, ‘te numen et illud,</l>
 <l n="52">quidquid Roma fui: summo satis obruta fato</l>
 <l n="53">invideo abiectis; pondus non sustinet ampli</l>
 <l n="54">culminis arta domus nec fulmen vallibus instat,</l>
@@ -2021,14 +2012,14 @@
 
 <l n="116"> talem capta precor. Traianum nescio si quis</l>
 <l n="117">aequiperet, ni fors iterum tu, Gallia, mittas <pb id="p.128"/></l>
-<l n="118">qui vincat.&rsquo; lacrimae vocem clausere precantis,</l>
+<l n="118">qui vincat.’ lacrimae vocem clausere precantis,</l>
 <l n="119">et quidquid superest luctus rogat, undique caeli</l>
 <l n="120">assurgunt proceres, Mars, Cypris, Romulus et qui</l>
 
 
 <l n="121"> auctores tibi, Roma, dei; iam mitior ipsa</l>
 <l n="122">flectitur atque iras veteres Saturnia donat.</l>
-<l n="123">Iuppiter ista refert: &lsquo;Fatum, quo cuncta reguntur</l>
+<l n="123">Iuppiter ista refert: ‘Fatum, quo cuncta reguntur</l>
 <l n="124">quoque ego, non licuit frangi, sat celsa laborant</l>
 <l n="125">semper, et elatas nostro de munere vires</l>
 
@@ -2247,13 +2238,13 @@
 <l n="277">sanguine, dumque hebetat turba grave caedua telum</l>
 <l n="278">absens in cuncto sibi vulnere iam cadit Hector.</l>
 <l n="279">proditus ut tandem tanti qui causa tumultus,</l>
-<l n="280">inquit Avitus: &lsquo;Age, Scythica nutrite sub Arcto,</l>
+<l n="280">inquit Avitus: ‘Age, Scythica nutrite sub Arcto,</l>
 <l n="281">qui furis et caeso tantum qui fidis inermi,</l>
 
 
 <l n="282"> congredere armato, multum tibi praestitit ira</l>
 <l n="283">iam mea: concessi pugnam iubeoque resistas;</l>
-<l n="284">certantem mactasse iuvat.&rsquo; sic fatur et aequor</l>
+<l n="284">certantem mactasse iuvat.’ sic fatur et aequor</l>
 <l n="285">prosilit in medium, nec non ferus advenit hostis.</l>
 
 
@@ -2330,7 +2321,7 @@
 <l n="336"> tandem nutanti sedit sententia celsum</l>
 <l n="337">exorare virum, collectisque omnibus una</l>
 <l n="338">principibus coram supplex sic talibus infit: </l>
-<l n="339">&lsquo;orbis, Avite, salus, cui non nova gloria nunc est</l>
+<l n="339">‘orbis, Avite, salus, cui non nova gloria nunc est</l>
 <l n="340">quod rogat Aetius, voluisti, et non nocet hostis;</l>
 
 
@@ -2341,7 +2332,7 @@
 <l n="345">quorum forte prior fuga nos concusserat olim,</l>
 
 
-<l n="346"> bis victos prodesse mihi.&rsquo; sic fatur, et ille</l>
+<l n="346"> bis victos prodesse mihi.’ sic fatur, et ille</l>
 <l n="347">pollicitus votum fecit spem. protinus inde</l>
 <l n="348">avolat et famulas in proelia concitat iras.</l>
 <l n="349">ibant pellitae post classica Romula turmae,</l>
@@ -2440,7 +2431,7 @@
 <l n="415">claruit ut primum nomen venientis Aviti,</l>
 
 
-<l n="416"> exclamat: &lsquo;periit bellum, date rursus aratra. </l>
+<l n="416"> exclamat: ‘periit bellum, date rursus aratra. </l>
 <pb id="p.154"/>
 <l n="417">otia si replico priscae bene nota quietis,</l>
 <l n="418">non semel iste mihi ferrum tulit, o pudor! o di!</l>
@@ -2459,7 +2450,7 @@
 <l n="427">Messianus; adhuc mandasti, et ponimus arma.</l>
 <l n="428">quid restat quod posse velis? quod non sumus hostes</l>
 <l n="429">parva reor; prisco tu si mihi notus in actu es,</l>
-<l n="430">auxiliaris ero: vel sic pugnare licebit.&rsquo;</l>
+<l n="430">auxiliaris ero: vel sic pugnare licebit.’</l>
 
 
 <l n="431"> Haec secum rigido Vesus dum corde volutat,</l>
@@ -2502,7 +2493,7 @@
 <l n="457">peronem pauper nodus suspendit equinum. </l>
 <l n="458">Postquam in consilium seniorum venit honora</l>
 <l n="459">pauperies pacisque simul rex verba poposcit,</l>
-<l n="460">dux ait: &lsquo;optassem patriis securus in arvis</l>
+<l n="460">dux ait: ‘optassem patriis securus in arvis</l>
 
 
 <l n="461"> emeritam, fateor, semper fovisse quietem,</l>
@@ -2541,11 +2532,11 @@
 <l n="485">si tibi nulla fides, nulla est reverentia patris,</l>
 
 
-<l n="486"> i durus pacemque nega.&rsquo; Prorumpit ab omni</l>
+<l n="486"> i durus pacemque nega.’ Prorumpit ab omni</l>
 <pb id="p.160"/>
 <l n="487">murmur concilio fremitusque, et proelia damnans</l>
 <l n="488">seditiosa ciet concordem turba tumultum.</l>
-<l n="489">tum rex effatur: &lsquo;dudum, dux inclite, culpo</l>
+<l n="489">tum rex effatur: ‘dudum, dux inclite, culpo</l>
 <l n="490">poscere te pacem nostram, cum cogere possis</l>
 
 
@@ -2587,7 +2578,7 @@
 
 <l n="516"> ut prosim! suadere meum est; nam Gallia si te</l>
 <l n="517">compulerit, quae iure potest, tibi pareat orbis,</l>
-<l n="518">ne pereat.&rsquo; dixit pariterque in verba petita</l>
+<l n="518">ne pereat.’ dixit pariterque in verba petita</l>
 <l n="519">dat sanctam cum fratre fidem, discedis, Avite,</l>
 <l n="520">maestus, qui Gallos scires non posse latere</l>
 
@@ -2607,7 +2598,7 @@
 
 
 <l n="531"> dignus qui patriae personam sumeret, infit: </l>
-<l n="532">&lsquo;quam nos per varios dudum fortuna labores</l>
+<l n="532">‘quam nos per varios dudum fortuna labores</l>
 <pb id="p.164"/>
 <l n="533">principe sub puero Iacens terat aspera rebus,</l>
 <l n="534">fors longum, dux magne, queri, cum quippe dolentum</l>
@@ -2664,7 +2655,7 @@
 <l n="570">quae iubet ut iubeas? haec est sententia cunctis:</l>
 
 
-<l n="571"> si dominus iis, liber ero.&rsquo; Fragor atria complet</l>
+<l n="571"> si dominus iis, liber ero.’ Fragor atria complet</l>
 <l n="572">Vierni, quo forte loco pia turba senatus</l>
 <l n="573">detulerat vim, vota, preces, locus, hora diesque</l>
 <l n="574">dicitur imperio felix, ac protinus illic</l>
@@ -2702,22 +2693,22 @@
 
 <l n="596"> Roma parens, attolle genas ac turpe veternum</l>
 <l n="597">depone: en princeps faciet iuvenescere maior,</l>
-<l n="598">quam pueri fecere senem.&rsquo; Finem pater ore</l>
+<l n="598">quam pueri fecere senem.’ Finem pater ore</l>
 <l n="599">vix dederat: plausere dei fremitusque cucurrit</l>
 <pb id="p.170"/>
 <l n="600">concilio, felix tempus nevere sorores</l>
 
 
 <l n="601"> imperiis, Auguste, tuis et consulis anno</l>
-<l n="602">fulva volubilibus duxerunt saecula pensis. </l></div1>
+<l n="602">fulva volubilibus duxerunt saecula pensis. </l></div>
 
-<div1 type="poem" n="8"><head>Ad Priscum Valerianum virum praefectorium </head>
+<div type="textpart" subtype="poem" n="8"><head>Ad Priscum Valerianum virum praefectorium </head>
 
 
 <l n="1">Prisce, decus semper nostrum, cui principe Avito</l>
 <l n="2">cognatum sociat purpura celsa genus,</l>
 <l n="3">ad tua cum nostrae currant examina nugae,</l>
-<l n="4">dico: &lsquo;state, vagae; quo prope ratis? amat.</l>
+<l n="4">dico: ‘state, vagae; quo prope ratis? amat.</l>
 <l n="5">destrictus semper censor, qui diligit, exstat;</l>
 
 
@@ -2725,20 +2716,20 @@
 <l n="7">nil totum prodest adiectum laudibus illud</l>
 <l n="8">Vlpia quod rutilat porticus aere meo</l>
 <l n="9">vel quod adhuc populo simul et plaudente senatu</l>
-<l n="10">ad nostrum reboat concava Roma sophos.&rsquo;</l>
+<l n="10">ad nostrum reboat concava Roma sophos.’</l>
 
 
-<l n="11"> respondent illae: &lsquo;properabimus, ibimus, et nos</l>
+<l n="11"> respondent illae: ‘properabimus, ibimus, et nos</l>
 <l n="12">non retines: tanto iudice culpa placet,</l>
 <l n="13">cognitor hoc nullus melior; bene carmina pensat</l>
-<l n="14">contemptu tardo, iudicio celeri.&rsquo;</l>
+<l n="14">contemptu tardo, iudicio celeri.’</l>
 <l n="15">et quia non potui temeraria sistere verba,</l>
 
 
 <l n="16">hoc rogo, ne dubites lecta dicare rogo.</l>
-<pb id="p.172"/> </div1>
+<pb id="p.172"/> </div>
 
-<div1 type="poem" n="9"><head>Ad Felicem</head>
+<div type="textpart" subtype="poem" n="9"><head>Ad Felicem</head>
 
 
 <l n="1">Largam Sollius hanc Apollinaris</l>
@@ -3236,9 +3227,9 @@
 <l n="345">verum si cupias probare, tanta</l>
 
 
-<l n="346">nullus scit, mihi crede, quanta nescit. <pb id="p.198"/> </l></div1>
+<l n="346">nullus scit, mihi crede, quanta nescit. <pb id="p.198"/> </l></div>
 
-<div1 type="poem" n="10"><head>Praefatio epithalamii dicti Ruricio et Hiberiae </head>
+<div type="textpart" subtype="poem" n="10"><head>Praefatio epithalamii dicti Ruricio et Hiberiae </head>
 
 
 <l n="1">Flucticolae cum festa nurus Pagasaea per antra</l>
@@ -3270,9 +3261,9 @@
 
 
 <l n="21"> Fescennina tamen non sunt admissa priusquam</l>
-<l n="22">intonuit solita noster Apollo lyra. </l></div1>
+<l n="22">intonuit solita noster Apollo lyra. </l></div>
 
-<div1 type="poem" n="11"><head>Epithalamium </head>
+<div type="textpart" subtype="poem" n="11"><head>Epithalamium </head>
 
 
 <l n="1">[Inter Cyaneas, Ephyraea cacumina, cautes</l>
@@ -3362,7 +3353,7 @@
 
 
 
-<l n="61">tum prior his alacer coepit: &lsquo; nova gaudia porto</l>
+<l n="61">tum prior his alacer coepit: ‘ nova gaudia porto</l>
 <l n="62">felicis praedae, genetrix, calet ille superbus</l>
 <l n="63">Ruricius nostris facibus dulcique veneno</l>
 <l n="64">tactus votivum suspirat corde dolorem.</l>
@@ -3377,8 +3368,8 @@
 <l n="69">Hippodame ceras, cygno Iove nata coronam;</l>
 <l n="70">huic Dido in ferrum, simul in suspendia Phyllis,</l>
 
-<l n="71">Euadne in flammas et Sestias isset in undas.&rsquo;</l>
-<l n="72">His haec illa refert: &lsquo; Gaudemus, nate, rebellem</l>
+<l n="71">Euadne in flammas et Sestias isset in undas.’</l>
+<l n="72">His haec illa refert: ‘ Gaudemus, nate, rebellem</l>
 <l n="73">quod vineis laudasque virum; sed forma puellae est</l>
 <l n="74">quam si spectasset quondam Stheneboeius heros,</l>
 <l n="75">non pro contemptu domuisset monstra Chimaerae;</l>
@@ -3406,7 +3397,7 @@
 
 <l n="91">quare age, iungantur; nam census, forma genusque</l>
 <l n="92">conveniunt: nil hic dispar tua fixit harundo,</l>
-<l n="93">sed quid vota moror? &rsquo; dixit currumque poposcit,</l>
+<l n="93">sed quid vota moror? ’ dixit currumque poposcit,</l>
 <l n="94">cui dederant crystalla iugum, quae frigore primo,</l>
 <l n="95">orbis adhuc teneri glacies ubi Caucason auget,</l>
 
@@ -3469,11 +3460,11 @@
 
 
 
-<l n="131">ne facerent vel verba moram: &lsquo; feliciter aevum</l>
+<l n="131">ne facerent vel verba moram: ‘ feliciter aevum</l>
 <l n="132">ducite concordes; sint nati sintque nepotes;</l>
-<l n="133">cernat et in proavo sibimet quod pronepos optet.&rsquo; <pb id="p.212"/> </l></div1>
+<l n="133">cernat et in proavo sibimet quod pronepos optet.’ <pb id="p.212"/> </l></div>
 
-<div1 type="poem" n="12"><head>Ad V. C. Catullinum </head>
+<div type="textpart" subtype="poem" n="12"><head>Ad V. C. Catullinum </head>
 
 
 <l n="1">Quid me, etsi valeam, parare carmen</l>
@@ -3505,9 +3496,9 @@
 
 
 <l n="21"> paucis hendecasyllabis iocata,</l>
-<l n="22">ne quisquam satiram vel hos vocaret. <pb id="p.214"/> </l></div1>
+<l n="22">ne quisquam satiram vel hos vocaret. <pb id="p.214"/> </l></div>
 
-<div1 type="poem" n="13"><head>Ad Imperatorem Maiorianum </head>
+<div type="textpart" subtype="poem" n="13"><head>Ad Imperatorem Maiorianum </head>
 
 
 <l n="1">Amphitryoniaden perhibet veneranda vetustas,</l>
@@ -3567,14 +3558,14 @@
 <l n="40">nunc suspendia vatibus minatur.</l>
 
 
-</div1>
+</div>
 
-<div1 type="poem" n="14"><head>Sidonius Polemio suo salutem </head>
+<div type="textpart" subtype="poem" n="14"><head>Sidonius Polemio suo salutem </head>
 
 
 <l n="1">1. Dum post profectionem tuam, mi Polemi, frater amantissime, mecum granditer reputo quatenus in votis tuis philosophi Fescennina cantarem, obrepsit materia, qua decursa facile dinosci valet magis me doctrinae quam causae tuae habuisse rationem, omissa itaque epithalamii teneritudine per asper-rimas philosophiae et salebrosissimas regulas 1 stilum traxi; quarum talis ordo est ut sine plurimis novis verbis, quae praefata pace reliquorum eloquentum specialiter tibi et Complatonicis tuis nota sunt, nugae ipsae non valuerint expediri. 2. videris, utrum aures quorundam per imperitiam temere mentionem centri, proportionis, diastematum, climatum vel myrarum epithalamio conducibilem non putent, illud certe consulari viro vere Magno, quaestorio viro Domnulo, spectabili viro Leone ducibus audacter adfirmo, musicam et astrologiam, quae sunt infra arithmeticam consequentia membra philosophiae, nullatenus posse sine hisce nominibus indicari; quae si quispiam ut Graeca, sicut sunt, et peregrina verba contempserit, noverit sibi aut semper 2 huiuscemodi artis mentione supersedendum aut nihil omnino se aut certe non ad assem Latiari lingua hinc posse disserere. 3. quod si aliqui 3 secus atque assero rem se habere censuerint, do quidem absens obtrectatoribus manus; sed noverint sententiam meam discrepantia sentientes sine Marco <pb id="p.220"/> Varrone, sine Sereno, non Septimio, sed Sammonico, sine Censorino, qui de die natali volumen illustre confecit, non posse damnari. 4. lecturus es hic etiam novum verbum, id est essentiam; sed scias hoc ipsum dixisse Ciceronem; nam essentiam nec non et indoloriam nominavit, addens: <q> licet enim novis rebus nova nomina imponere </q>; et recte dixit. nam sicut ab eo quod est verbi gratia sapere et intellegere sapientiam et intellegentiam nominamus, regulariter et ab eo quod est esse essentiam non tacemus. igitur, quoniam tui amoris studio inductus homo Gallus scholae sophisticae intromisi materiam, vel te potissimum facti mei deprecatorem requiro. illi Venus vel Amorum commenticia pigmenta tribuantur cui defuerit sic posse laudari, vale.</l>
 <pb id="p.218"/>
-<div2 type="section"><head>Praefatio epithalamii dicti Polemio et Araneolae</head>
+<div type="textpart" subtype="section"><head>Praefatio epithalamii dicti Polemio et Araneolae</head>
 <l n="1">Prosper conubio dies coruscat,</l>
 <l n="2">quem Clotho niveis benigna pensis, </l>
 <pb id="p.222"/>
@@ -3616,9 +3607,9 @@
 <l n="28">nec risit pia turba rusticantem,</l>
 <l n="29">quamvis saepe senex biformis illic</l>
 <l n="30">carmen rumperet hinniente cantu.</l>
- <pb id="p.224"/> </div2></div1>
+ <pb id="p.224"/> </div></div>
 
-<div1 type="poem" n="15"><head>Epithalamium</head>
+<div type="textpart" subtype="poem" n="15"><head>Epithalamium</head>
 
 
 <l n="1">Forte procellosi remeans ex arce Capherei,</l>
@@ -3784,7 +3775,7 @@
 <l n="112">quinta creaturas superas substantia prodat,</l>
 <l n="113">quas quidam dixere deos, quia corpora sumant</l>
 <l n="114">contemplanda homini, paulo post ipsa relinquant</l>
-<l n="115">inque suam redeant, si qua est tenuissima, formam &mdash;</l>
+<l n="115">inque suam redeant, si qua est tenuissima, formam —</l>
 <l n="116">sic fieri ut pateat substantia summa creator,</l>
 
 
@@ -3888,18 +3879,18 @@
 <l n="185">subrisit Pallas castoque haec addidit ore:</l>
 
 
-<l n="186"> &lsquo; non nostra ulterius ridebis dogmata, virgo</l>
+<l n="186"> ‘ non nostra ulterius ridebis dogmata, virgo</l>
 <l n="187">philosopho nuptura meo; mage flammea sumens</l>
 <l n="188">hoc mater sine texat opus. consurge, sophorum</l>
 <l n="189">egregium Polemi decus, ac nunc Stoica tandem</l>
 <l n="190">pone supercilia et Cynicos imitatus amantes</l>
 
 
-<l n="191"> incipies iterum parvum mihi ferre Platona.&rsquo;</l>
+<l n="191"> incipies iterum parvum mihi ferre Platona.’</l>
 <l n="192">haerentem tali compellat voce magister: </l>
-<l n="193">&lsquo;perge libens, neu tu damnes fortasse iugari,</l>
+<l n="193">‘perge libens, neu tu damnes fortasse iugari,</l>
 <l n="194">quod noster iubet ille senex qui non piger hausit</l>
-<l n="195">numina contemplans Anyto pallente venenum.&rsquo;</l>
+<l n="195">numina contemplans Anyto pallente venenum.’</l>
 
 
 <l n="196"> Dixerat; ille simul surgit vultuque modesto</l>
@@ -3907,9 +3898,9 @@
 <l n="198">amborum tum diva comas viridantis olivae</l>
 <l n="199">pace ligat, nectit dextras ac foedera mandat,</l>
 <l n="200">Nymphidius quae cernat avus. probat Atropos omen</l>
-<l n="201">fulvaque concordes iunxerunt fila sorores. 201 </l></div1>
+<l n="201">fulvaque concordes iunxerunt fila sorores. 201 </l></div>
 
-<div1 type="poem" n="16"><head>Euchariston ad Faustum Episcopum</head>
+<div type="textpart" subtype="poem" n="16"><head>Euchariston ad Faustum Episcopum</head>
 
 
 <l n="1">Phoebum et ter ternas decima cum Pallade Mus as</l>
@@ -4095,9 +4086,9 @@
 
 <l n="126"> expositae legis bibat auribus ut medicinam:</l>
 <l n="127">quidquid agis, quocumque loci es, semper mihi Faustus,</l>
-<l n="128">semper Honoratus, semper quoque Maximus esto. </l></div1>
+<l n="128">semper Honoratus, semper quoque Maximus esto. </l></div>
 
-<div1 type="poem" n="17"><head>AD V. C. Ommatium</head>
+<div type="textpart" subtype="poem" n="17"><head>AD V. C. Ommatium</head>
 
 
 <l n="1">Quattuor ante dies quam lux Sextilis adusti</l>
@@ -4128,9 +4119,9 @@
 <l n="19">tu tamen ut venias petimus; dabit omnia Christus,</l>
 <l n="20">hic mihi qui patriam fecit amore tuo.</l>
 
- <pb id="p.256"/> </div1>
+ <pb id="p.256"/> </div>
 
-<div1 type="poem" n="18"><head>De Balneis Villae suae</head>
+<div type="textpart" subtype="poem" n="18"><head>De Balneis Villae suae</head>
 
 
 <l n="1">Si quis Avitacum dignaris visere nostram,</l>
@@ -4149,45 +4140,45 @@
 
 
 <l n="11"> si libet et placido parthis gaudia corde,</l>
-<l n="12">quisquis ades, Baias tu facis hic animo. </l></div1>
+<l n="12">quisquis ades, Baias tu facis hic animo. </l></div>
 
-<div1 type="poem" n="19"><head>De Piscina sua</head>
+<div type="textpart" subtype="poem" n="19"><head>De Piscina sua</head>
 
 
 <l n="1">Intrate algentes post balnea torrida fluctus</l>
 <l n="2">ut solidet calidam frigore lympha cutem;</l>
 <l n="3">et licet hoc solo mergatis membra liquore,</l>
-<l n="4">per stagnum nostrum lumina vestra natant. <pb id="p.258"/> </l></div1>
+<l n="4">per stagnum nostrum lumina vestra natant. <pb id="p.258"/> </l></div>
 
-<div1 type="poem" n="20"><head>Ad Ecdicium Sororium suum</head>
+<div type="textpart" subtype="poem" n="20"><head>Ad Ecdicium Sororium suum</head>
 
 
 <l n="1">Natalis noster Nonas instare Novembres</l>
 <l n="2">admonet: occurras non rogo, sed iubeo.</l>
 <l n="3">sit tecum coniunx, duo nunc properate; sed illud</l>
-<l n="4">post annum optamus tertius ut venias. </l></div1>
+<l n="4">post annum optamus tertius ut venias. </l></div>
 
-<div1 type="poem" n="21"><head>De piscibus nocte captis</head>
+<div type="textpart" subtype="poem" n="21"><head>De piscibus nocte captis</head>
 
 
 <l n="1">Quattuor haec primum pisces nox insuit hamis;</l>
 <l n="2">inde duos tenui, tu quoque sume duos.</l>
 <l n="3">quos misi, sunt maiores; rectissimus ordo est;</l>
-<l n="4">namque animae nostrae portio maior eras. </l></div1>
+<l n="4">namque animae nostrae portio maior eras. </l></div>
 
-<div1 type="poem" n="22"><head>Sidonius Pontio Leontio suo salutem</head>
+<div type="textpart" subtype="poem" n="22"><head>Sidonius Pontio Leontio suo salutem</head>
 
 
 
-<div2 type="section" n="1"><p>Dum apud Narbonem quondam Martium dictum sed nuper factum moras necto, subiit animum quos- piam secundum amorem tuum hexametros concinnare [vel condere], quibus lectis oppido scires, etsi utrique nostrum disparatis aequo plusculum locis lar familiaris incolitur, non idcirco tam nobis animum dissidere quam patriam.
-</p></div2>
+<div type="textpart" subtype="section" n="1"><p>Dum apud Narbonem quondam Martium dictum sed nuper factum moras necto, subiit animum quos- piam secundum amorem tuum hexametros concinnare [vel condere], quibus lectis oppido scires, etsi utrique nostrum disparatis aequo plusculum locis lar familiaris incolitur, non idcirco tam nobis animum dissidere quam patriam.
+</p></div>
 
-<div2 type="section" n="2"><p>habes igitur hic Dionysum inter triumphi Indici oblectamenta marcentem; habes et Phoebum, quem tibi iure poetico inquilinum factum constat ex numine, illum scilicet Phoebum Anthedii mei perfamiliarem, cuius collegio vir praefectus non modo musicos quosque verum etiam geometras, arithmeticos et astrologos disserendi arte supervenit; siquidem nullum hoc exactius compertum habere censuerim quid sidera zodiaci obliqua, quid planetarum vaga, quid exotici sparsa praevaleant.</p></div2>
+<div type="textpart" subtype="section" n="2"><p>habes igitur hic Dionysum inter triumphi Indici oblectamenta marcentem; habes et Phoebum, quem tibi iure poetico inquilinum factum constat ex numine, illum scilicet Phoebum Anthedii mei perfamiliarem, cuius collegio vir praefectus non modo musicos quosque verum etiam geometras, arithmeticos et astrologos disserendi arte supervenit; siquidem nullum hoc exactius compertum habere censuerim quid sidera zodiaci obliqua, quid planetarum vaga, quid exotici sparsa praevaleant.</p></div>
 
-<div2 type="section" n="3"><p>nam ita his, ut sic dixerim, membris philosophiae daret ut videatur mihi Iulium Firmicum,1 Iulianum Vertacum, Fullonium Saturninum, in libris matheseos peritissimos conditores, absque interprete ingenio tantum suffragante didicisse, nos vestigia doctrinae ipsius adorantes coram canoro cygno ravum anserem profitemur, quid te amplius moror? Burgum tuam, quo iure amicum decuit, meam feci, probe sciens vel materiam tibi esse placituram, etiamsi ex solido poema displiceat. <pb id="p.262"/> 
-</p></div2>
+<div type="textpart" subtype="section" n="3"><p>nam ita his, ut sic dixerim, membris philosophiae daret ut videatur mihi Iulium Firmicum,1 Iulianum Vertacum, Fullonium Saturninum, in libris matheseos peritissimos conditores, absque interprete ingenio tantum suffragante didicisse, nos vestigia doctrinae ipsius adorantes coram canoro cygno ravum anserem profitemur, quid te amplius moror? Burgum tuam, quo iure amicum decuit, meam feci, probe sciens vel materiam tibi esse placituram, etiamsi ex solido poema displiceat. <pb id="p.262"/> 
+</p></div>
 <pb id="p.260"/>
-<div2 type="section" n="4"><head>BVRGVS PONTII LEONTII Bistonii stabulum regis, Busiridis aras.</head>
+<div type="textpart" subtype="section" n="4"><head>BVRGVS PONTII LEONTII Bistonii stabulum regis, Busiridis aras.</head>
 <l n="2">Antiphatae mensas et Taurica regna Thoantis</l>
 <l n="3">atque Ithaci ingenio fraudatum luce Cyclopa</l>
 <l n="4">portantem frontis campo per concava montis</l>
@@ -4309,7 +4300,7 @@
 <l n="85">dum pudet instabiles, si surgat, prodere plantas.</l>
 
 
-<l n="86"> tum Phoebus <q> quo pergis? </q> ait, &lsquo;num forte nocentes,</l>
+<l n="86"> tum Phoebus <q> quo pergis? </q> ait, ‘num forte nocentes,</l>
 <l n="87">Bacche, petis Thebas? te cretus Echione nempe</l>
 <l n="88">abnegat esse deum. linque his, rogo, moenia, linque,</l>
 <l n="89">et mecum mage flecte rotas, despexit Agaue</l>
@@ -4514,19 +4505,19 @@
 <l n="227">hic fons Castaliae nobis vice sufficit undae,</l>
 <l n="228">cetera dives habe; colles tua iura tremiscant;</l>
 <l n="229">captivos hic solve tuos, et per iuga Burgi</l>
-<l n="230">laeta relaxatae fiant vineta catenae.&rdquo;</l>
+<l n="230">laeta relaxatae fiant vineta catenae.”</l>
 
 
 <l n="231"> Confirmat vocem iamiam prope sobrius istam</l>
 <l n="232">Silenus, pariterque chori cecinere faventes: </l>
-<l n="233">&lsquo;Nysa, vale Bromio, Phoebo, Parnase bivertex.</l>
+<l n="233">‘Nysa, vale Bromio, Phoebo, Parnase bivertex.</l>
 <l n="234">non istum Naxus, non istum Cirrha requirat,</l>
-<l n="235">sed mage perpetuo Burgus placitura petatur.&rdquo;</l></div2>
+<l n="235">sed mage perpetuo Burgus placitura petatur.”</l></div>
 
-<div2 type="section" n="5"><p>Ecce, quotiens tibi libuerit pateris capacioribus hilarare convivium, misi quod inter scyphos et amystidas tuas legas, subveneris verecundiae meae, si in sobrias aures ista non venerint; nec iniuria hoc ac secus atque aequum est flagito, quandoquidem Baccho meo iudicium decemvirale passuro tempestivius quam convenit tribunal erigitur. 6. si quis autem carmen prolixius eatenus duxerit esse culpandum, quod epigrammatis excesserit paucitatem, istum liquido patet neque balneas Etrusci neque Herculem Surrentinum neque comas Flavii Earini neque Tibur Vopisci neque omnino quicquam de Papinii nostri silvulis lectitasse; quas omnes descriptiones vir ille praeiudicatissimus non distichorum aut tetrastichorum stringit angustiis, sed potius, ut lyricus Flaccus in artis poeticae volumine praecipit, multis isdemque purpureis locorum communium pannis semel inchoatas materias decenter extendit, haec me ad defensionis exemplum posuisse sufficiat, ne haec ipsa longitudinis deprecatio longa videatur, vale. </p></div2></div1>
+<div type="textpart" subtype="section" n="5"><p>Ecce, quotiens tibi libuerit pateris capacioribus hilarare convivium, misi quod inter scyphos et amystidas tuas legas, subveneris verecundiae meae, si in sobrias aures ista non venerint; nec iniuria hoc ac secus atque aequum est flagito, quandoquidem Baccho meo iudicium decemvirale passuro tempestivius quam convenit tribunal erigitur. 6. si quis autem carmen prolixius eatenus duxerit esse culpandum, quod epigrammatis excesserit paucitatem, istum liquido patet neque balneas Etrusci neque Herculem Surrentinum neque comas Flavii Earini neque Tibur Vopisci neque omnino quicquam de Papinii nostri silvulis lectitasse; quas omnes descriptiones vir ille praeiudicatissimus non distichorum aut tetrastichorum stringit angustiis, sed potius, ut lyricus Flaccus in artis poeticae volumine praecipit, multis isdemque purpureis locorum communium pannis semel inchoatas materias decenter extendit, haec me ad defensionis exemplum posuisse sufficiat, ne haec ipsa longitudinis deprecatio longa videatur, vale. </p></div></div>
 <pb id="p.282"/>
 
-<div1 type="poem" n="23"><head>Ad Consentium</head>
+<div type="textpart" subtype="poem" n="23"><head>Ad Consentium</head>
 
 
 <l n="1">Cum iam pro meritis tuis pararem,</l>
@@ -5268,9 +5259,9 @@
 
 <pb id="p.318"/>
 <l n="511">multum in carmine perlegens amicum,</l>
-<l n="512">dominantibus otiosiorem. </l></div1>
+<l n="512">dominantibus otiosiorem. </l></div>
 
-<div1 type="poem" n="24"><head>Propempticon ad libellum</head>
+<div type="textpart" subtype="poem" n="24"><head>Propempticon ad libellum</head>
 
 
 <l n="1">Egressus foribus meis, libelle,</l>
@@ -5418,7 +5409,6 @@
 
 
 <l n="101">his in versibus ancoram levato. </l>
-</div1>
-</body></text></TEI.2>
-
-
+</div>
+</div>
+</body></text></TEI>

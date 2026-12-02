@@ -85,19 +85,11 @@
          </sourceDesc>
         </fileDesc>
         <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="line" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div//tei:l[@n='$1'])">
-               <p>This pointer pattern extracts line</p>
-            </cRefPattern>
-         </refsDecl>
-         <refsDecl n="TEI.2">
-            <refState unit="card"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure use="@n" match="milestone[@unit='card']" n="chunk" delim=":"/>
-                <citeStructure unit="line" delim=":" match=".//l" use="@n"/>
-              </citeStructure>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div//l" use="@n" unit="line" />
+            </refsDecl>
+            <refsDecl n="card">
+<citeStructure unit="card" use="@n" match="/TEI/text/body/milestone[@unit='card']" n="chunk"/>
             </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -113,7 +105,7 @@
     </teiHeader>
 
    <text xml:lang="lat" n="Oed.">
-      <body xml:base="urn:cts:latinLit:phi1017.phi007.perseus-lat2">
+      <body>
          <div xml:lang="lat" type="edition">
         
             <milestone n="1" unit="card"/>

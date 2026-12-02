@@ -72,34 +72,14 @@
             </sourceDesc>
         </fileDesc>
         <encodingDesc>
-            <refsDecl n="CTS">
-                <cRefPattern n="section" matchPattern="(\w+).(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
-                    <p>This pointer pattern extracts edition, parts, books, chapters and
-                        sections.</p>
-                </cRefPattern>
-                <cRefPattern n="chapter" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-                    <p>This pointer pattern extracts edition, parts, books, and chapters.</p>
-                </cRefPattern>
-                <cRefPattern n="book" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts edition, parts, and books.</p>
-                </cRefPattern>
-            </refsDecl>
-            <refsDecl n="TEI">
-                <refState unit="part"/>
-                <refState unit="book"/>
-                <refState unit="chapter"/>
-                <refState unit="section"/>
-            </refsDecl>
         	<editorialDecl>
         	<correction status="low"><p>Perseus OCR. Correction appears poor and many misprints remain. Section markers appear automatically added and seem frequently incorrect. Note that choice tags appear to represent OCR correction and may not represent app crit as printed. This is unclear as attestation to variants was not found in print sources.</p></correction>
         	<punctuation><p>converted all irregular quotation marks such as single quotes and German double quotes to curly quotes and placed stops within marks</p></punctuation>
         	</editorialDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="book" delim=":" match="div/div/div[@subtype='book']" use="@n">
-                      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
-                        <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
-                      </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div/div" use="@n" unit="book">
+                    <citeStructure match="./div" use="@n" unit="chapter" delim=".">
+                      <citeStructure match="./div" use="@n" unit="section" delim="." />
                     </citeStructure>
                   </citeStructure>
                 </refsDecl>
@@ -128,7 +108,7 @@
         </revisionDesc>
     </teiHeader>
     <text xml:lang="lat">
-        <body xml:base="urn:cts:latinLit:phi0914.phi001.perseus-lat2">
+        <body>
             <div xml:lang="lat" type="edition" n="urn:cts:latinLit:phi0914.phi001.perseus-lat2">
                 <div type="textpart" subtype="part" n="1">
                     <div type="textpart" subtype="index">

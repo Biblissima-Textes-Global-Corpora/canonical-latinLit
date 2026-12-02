@@ -41,20 +41,10 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?><TEI xmlns="http://www.tei-
 
 <encodingDesc>
   <p>Keyboarding</p>
-  <refsDecl n="CTS">
-    <cRefPattern n="section" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-      <p>This pointer pattern extracts Chapter and Section</p>
-    </cRefPattern>
-    <cRefPattern n="chapter" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-      <p>This pointer pattern extracts Chapter</p>
-    </cRefPattern>
-  </refsDecl>
 
-<refsDecl xml:id="CTS">
-  <citeStructure match="/TEI/text/body" use="@xml:base">
-    <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n">
-      <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
-    </citeStructure>
+<refsDecl n="default" default="true">
+  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter">
+    <citeStructure match="./div" use="@n" unit="section" delim="." />
   </citeStructure>
 </refsDecl>
 </encodingDesc>
@@ -72,7 +62,7 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?><TEI xmlns="http://www.tei-
   </teiHeader>
 
 
-<text xml:lang="lat"><body xml:base="urn:cts:latinLit:stoa0275.stoa027.perseus-lat2"><div type="edition" xml:lang="lat">
+<text xml:lang="lat"><body><div type="edition" xml:lang="lat">
 <pb xml:id="p.230"/>
 
 <div type="textpart" subtype="chapter" n="1">

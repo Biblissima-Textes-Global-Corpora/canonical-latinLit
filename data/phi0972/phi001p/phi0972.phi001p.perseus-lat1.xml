@@ -39,14 +39,8 @@
             </sourceDesc>
         </fileDesc>
         <encodingDesc>
-            <refsDecl>
-                <state delim="." unit="text"/>
-                <refState unit="section"/>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="section" delim=":" match="milestone[@unit='section']" use="@n"/>
-                  </citeStructure>
+                <refsDecl n="default" default="true">
+<citeStructure unit="section" match="/TEI/text/body/milestone[@unit='section']" use="@n"/>
                 </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -69,7 +63,7 @@
     <respStmt><name>Stella Dee</name><resp>ed.</resp></respStmt>
     <item>split composite text and converted to unicode</item>
       </change>--><change when="2014-08-01" who="Stella Dee">edited markup</change></revisionDesc>
-    </teiHeader><text xml:lang="lat"><body xml:base="urn:cts:latinLit:phi0972.phi001p.perseus-lat1">
+    </teiHeader><text xml:lang="lat"><body>
 <pb id="p.342"/>
 
 <milestone unit="section" n="1"/>
@@ -529,4 +523,3 @@ tribunal.</l>
 </body>
 </text>
 </TEI>
-</body></text></TEI>

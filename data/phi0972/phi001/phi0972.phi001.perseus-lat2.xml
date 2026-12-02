@@ -46,13 +46,8 @@
             </sourceDesc>
         </fileDesc>
     <encodingDesc>
-      <refsDecl n="CTS">
-        <cRefPattern n="section" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])"><p>This pointer pattern extracts section</p></cRefPattern>
-      </refsDecl>
-        <refsDecl xml:id="CTS">
-          <citeStructure match="/TEI/text/body" use="@xml:base">
-            <citeStructure unit="section" delim=":" match="div/div[@subtype='section']" use="@n"/>
-          </citeStructure>
+        <refsDecl n="default" default="true">
+          <citeStructure match="/TEI/text/body/div/div" use="@n" unit="section" />
         </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -73,7 +68,7 @@
         </revisionDesc>
     </teiHeader>
     <text xml:lang="lat">
-        <body xml:base="urn:cts:latinLit:phi0972.phi001.perseus-lat2">
+        <body>
             <div type="edition" xml:lang="lat">
                 <div type="textpart" n="1" subtype="section">
                     <ab> “Num alio genere furiarum

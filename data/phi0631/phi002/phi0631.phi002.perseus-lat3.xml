@@ -41,25 +41,9 @@
             </sourceDesc>
         </fileDesc>
         <encodingDesc>
-        	<refsDecl>
-        		<refState unit="text"/>
-        		<refState unit="chapter"/>
-        	</refsDecl>
-        	<refsDecl n="text=Hist.">
-        		<refState unit="text"/>
-        		<refState unit="book"/>
-        		<refState unit="section"/>
-        	</refsDecl>
 
-            <refsDecl n="CTS">
-                <cRefPattern n="chapter" matchPattern="(\d+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts chapter</p>
-                </cRefPattern>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n"/>
-                  </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter" />
                 </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -75,7 +59,7 @@
     <change who="Thibault Clérice" when="2016-11-10">CapiTainS Guidelines + add and del marking up</change>
     <change who="Thibault Clérice" when="2016-11-14">Bump URN</change>
 </revisionDesc>
-    </teiHeader><text xml:lang="lat"> <body xml:base="urn:cts:latinLit:phi0631.phi002.perseus-lat3">
+    </teiHeader><text xml:lang="lat"> <body>
         <div type="edition" xml:lang="lat">
     <head>C. Sallusti Crispi Bellum Iugurthinum</head> <pb n="p.53"/>
 <div type="textpart" subtype="chapter" n="1"><p>

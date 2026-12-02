@@ -47,30 +47,9 @@
 </fileDesc>
 
 <encodingDesc>
-            <refsDecl n="CTS">
-                <cRefPattern n="chapter"
-                         matchPattern="(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-                    <p>This pointer pattern extracts Book and Chapter</p>
-                </cRefPattern>
-                <cRefPattern n="book"
-                         matchPattern="(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts Book</p>
-                </cRefPattern>
-            </refsDecl>
-            <refsDecl>
-                <refState unit="book" delim="."/>
-                <refState unit="chapter" delim="."/>
-                <refState unit="section"/>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
-                      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
-                        <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
-                      </citeStructure>
-                    </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="book">
+                    <citeStructure match="./div" use="@n" unit="chapter" delim="." />
                   </citeStructure>
                 </refsDecl>
 </encodingDesc>
@@ -89,7 +68,7 @@
 </teiHeader>
 
 
-<text xml:lang="lat"><body xml:base="urn:cts:latinLit:phi1014.phi002.perseus-lat1"><div type="edition" xml:lang="lat">
+<text xml:lang="lat"><body><div type="edition" xml:lang="lat">
 <pb n="p.140"/><pb n="b.339"/>
 <div type="textpart" n="1" subtype="book"><head>excerpta controversiarum.
 liber primus.</head>

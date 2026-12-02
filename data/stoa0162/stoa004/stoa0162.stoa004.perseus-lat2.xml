@@ -45,20 +45,9 @@
       </fileDesc>
 
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="section" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-               <p>This pointer pattern extracts letter and section</p>
-            </cRefPattern>
-            <cRefPattern n="letter" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-               <p>This pointer pattern extracts letter</p>
-            </cRefPattern>
-         </refsDecl>
-         <refsDecl n="TEI.2">
-            <refState unit="card"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure unit="section" delim=":" match="div/div/div[@subtype='section']" use="@n"/>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div/div" use="@n" unit="letter">
+                <citeStructure match="./div" use="@n" unit="section" delim="." />
               </citeStructure>
             </refsDecl>
 </encodingDesc>
@@ -78,7 +67,7 @@
 
 
    <text xml:lang="lat">
-      <body xml:base="urn:cts:latinLit:stoa0162.stoa004.perseus-lat2">
+      <body>
          <div xml:lang="lat" type="edition">
             <pb n="p.2"/>
             <div type="textpart" n="1" subtype="letter">

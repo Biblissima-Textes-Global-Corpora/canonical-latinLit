@@ -51,24 +51,9 @@
       </fileDesc>
 
       <encodingDesc>
-        <refsDecl n="CTS">
-          <cRefPattern n="line"
-            matchPattern="(\w+).(\w+)"
-            replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:l[@n='$2'])">
-            <p>This pointer pattern extracts line</p>
-          </cRefPattern>
-          <cRefPattern n="section"
-            matchPattern="(\w+)"
-            replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-            <p>This pointer pattern extracts poem and lines</p>
-          </cRefPattern>
-         </refsDecl>
-         <refsDecl n="TEI.2">
-            <refState unit="card"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure unit="section" delim=":" match="div/div[@subtype='section']" use="@n" n="chunk"/>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div/div" use="@n" unit="section">
+                <citeStructure match="./l" use="@n" unit="line" delim="." />
               </citeStructure>
             </refsDecl>
 </encodingDesc>
@@ -87,7 +72,7 @@
   </teiHeader>
 
    <text xml:lang="lat">
-      <body xml:base="urn:cts:latinLit:stoa0238.stoa002.perseus-lat2">
+      <body>
          <div xml:lang="lat"
               type="edition">
             <div type="textpart" subtype="preface" n="pr">

@@ -50,21 +50,11 @@
       </fileDesc>
 
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="line"
-                         matchPattern="(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']//tei:l[@n='$1'])">
-                <p>This pointer pattern extracts line</p>
-            </cRefPattern>
-        </refsDecl>
-         <refsDecl>
-            <refState unit="line"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure use="@xml:id" match="pb" n="chunk"/>
-                <citeStructure unit="line" delim=":" match="l" use="@n"/>
-              </citeStructure>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div[@type='edition']//l" use="@n" unit="line" />
+            </refsDecl>
+            <refsDecl n="page">
+<citeStructure unit="page" use="@xml:id" match="/TEI/text/body/pb" n="chunk"/>
             </refsDecl>
 </encodingDesc>
 
@@ -80,7 +70,7 @@
 </teiHeader>
 
    <text xml:lang="lat" xml:id="stoa0045.stoa0">
-      <body xml:base="urn:cts:latinLit:phi0959.phi010.perseus-lat2">
+      <body>
          <div type="edition" xml:lang="lat">
             <pb xml:id="p.103"/>
 
