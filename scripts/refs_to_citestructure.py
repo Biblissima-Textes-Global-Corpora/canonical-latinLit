@@ -226,6 +226,59 @@ def strip_noise(text):
     return new, changed
 
 
+MILESTONES = {"pb", "cb", "lb", "milestone"}
+
+
+def _split_depth0(expr, seps):
+    """Positions of the characters of `seps` outside brackets, parentheses and quotes."""
+    depth, quote, pos = 0, None, []
+    for i, ch in enumerate(expr):
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in "'\"":
+            quote = ch
+        elif ch in "[(":
+            depth += 1
+        elif ch in "])":
+            depth -= 1
+        elif depth == 0 and ch in seps:
+            pos.append(i)
+    return pos
+
+
+def wrap_step(path):
+    """dap:self-closing() around the last step of an XPath when it selects a milestone element."""
+    cut = (_split_depth0(path, "/") or [-1])[-1] + 1
+    head, step = path[:cut], path[cut:].strip()
+    m = re.match(r"(?:\w+:)?(\w+)\b", step)
+    if m and m.group(1) in MILESTONES and not step.startswith("dap:"):
+        return f"{head}dap:self-closing({step})"
+    return path
+
+
+def wrap_match(match):
+    m = match.strip()
+    if m.startswith("(") and m.endswith(")") and not _split_depth0(m, "/") and "dap:self-closing" not in m:
+        inner = m[1:-1]
+        cuts = [-1] + _split_depth0(inner, "|") + [len(inner)]
+        parts = [inner[a + 1:b] for a, b in zip(cuts, cuts[1:])]
+        return "(" + "|".join(wrap_step(x.strip()).join([" " if x.startswith(" ") else "", " " if x.endswith(" ") else ""]) for x in parts) + ")"
+    return wrap_step(m)
+
+
+def wrap_milestones(text):
+    """Dapytains >= 1.0.0rc5 wants milestones declared explicitly: match=".../dap:self-closing(milestone[@unit='x'])"."""
+    out, last = [], 0
+    for m in re.finditer(r'(<citeStructure\b[^>]*?\bmatch=")([^"]*)"', mask_comments(text)):
+        new = wrap_match(m.group(2))
+        if new != m.group(2):
+            out += [text[last:m.start(2)], new]
+            last = m.end(2)
+    out.append(text[last:])
+    new = "".join(out)
+    return new, new != text
+
+
 def convert(text):
     out, status = convert_shape(text)
     if status.startswith("error"):
@@ -238,7 +291,8 @@ def convert(text):
         out, stripped = strip_noise(out)
     else:
         stripped = False
-    return out, ("converted" if changed or named or stripped else status)
+    out, wrapped = wrap_milestones(out) if "<citeStructure" in out else (out, False)
+    return out, ("converted" if changed or named or stripped or wrapped else status)
 
 
 def convert_shape(text):

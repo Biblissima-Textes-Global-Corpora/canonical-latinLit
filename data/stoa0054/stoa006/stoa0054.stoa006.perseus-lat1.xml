@@ -49,7 +49,7 @@
 </citeStructure>
 </refsDecl>
 <refsDecl n="folio">
-<citeStructure match="/TEI/text/body//milestone[@unit='folio page']" use="@n" unit="folio"/>
+<citeStructure match="/TEI/text/body//dap:self-closing(milestone[@unit='folio page'])" use="@n" unit="folio"/>
 </refsDecl>
 </encodingDesc>
 

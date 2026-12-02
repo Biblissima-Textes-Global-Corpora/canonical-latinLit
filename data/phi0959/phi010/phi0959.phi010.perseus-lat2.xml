@@ -54,7 +54,7 @@
               <citeStructure match="/TEI/text/body/div[@type='edition']//l" use="@n" unit="line" />
             </refsDecl>
             <refsDecl n="page">
-<citeStructure unit="page" use="@xml:id" match="/TEI/text/body/pb" n="chunk"/>
+<citeStructure unit="page" use="@xml:id" match="/TEI/text/body/dap:self-closing(pb)" n="chunk"/>
             </refsDecl>
 </encodingDesc>
 

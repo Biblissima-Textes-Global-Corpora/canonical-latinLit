@@ -41,5 +41,5 @@ CLLG schema
 
 `tests/` checks, on a temporary copy of every Latin edition of `canonical-latinLit.xml`, that the result is valid (RelaxNG and the CLLG Schematron rules), that the text and the Dapytains references are unchanged, and that a second pass changes nothing:
 
-    pip install saxonche lxml pytest dapytains==1.0.0rc4
+    pip install saxonche lxml pytest dapytains==1.0.0rc5
     pytest tests/
