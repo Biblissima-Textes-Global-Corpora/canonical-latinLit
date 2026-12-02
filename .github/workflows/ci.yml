@@ -22,7 +22,7 @@ jobs:
       # Validates canonical-latinLit.xml against the collection schema, then every resource it lists
       # (TEI, citeStructure, references).
       - name: Run HookTest
-        run: hooktest canonical-latinLit.xml --failures-only
+        run: hooktest "$(python scripts/corpus.py catalog)" --failures-only
 
   check_catalog:
     name: Registry, citeStructure and catalog consistency
