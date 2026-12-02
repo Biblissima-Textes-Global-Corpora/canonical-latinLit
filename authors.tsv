@@ -1,0 +1,60 @@
+dirs	groupname	kind	pseudo_of	qid	biblissima	viaf	lccn	fr_name	la_name	merge_key	merged_id	method	review	perseus_urn	works
+phi0119	Plautus, Titus Maccius	author		Q47160	Q7095	66462281	n80126165	Plaute	Plautus, Titus Maccius	biblissima:Q7095	phi0119	viaf+wikipedia		urn:cite:perseus:author.1138.1	
+phi0134	Terence	author		Q172048	Q15679	5940148947872254950006	n79066715	Térence	Terence	biblissima:Q15679	phi0134	lccn+wikipedia		urn:cite:perseus:author.1362.1	
+phi0426,phi0428,phi0430	Pseudo-Caesar	pseudo	phi0448			84003200		Pseudo-César	Pseudo-Caesar	viaf:84003200	pseudo-caesar			urn:cite:perseus:author.1192.1	
+phi0448	Julius Caesar	author		Q1048	Q9908	100227925	n79021400	Jules César	Caesar, Julius	biblissima:Q9908	phi0448	lccn+wikipedia		urn:cite:perseus:author.296.1	
+phi0472	Catullus, C. Valerius	author		Q163079	Q2803	100218993	n79006943	Catulle	Catullus, Gaius Valerius	biblissima:Q2803	phi0472	lccn+viaf+wikipedia		urn:cite:perseus:author.337.1	
+phi0474	Cicero, Marcus Tullius	author		Q1541	Q3144	78769600	n79032166	Cicéron	Cicero, Marcus Tullius	biblissima:Q3144	phi0474	lccn+viaf+wikipedia		urn:cite:perseus:author.364.1	
+phi0478	Quintus Tullius Cicero	author		Q316054	Q14478	267738833	n81090754	Quintus Tullius Cicéron	Cicero, Quintus Tullius	biblissima:Q14478	phi0478	lccn+viaf+wikipedia		urn:cite:perseus:author.365.1	
+phi0550	Lucretius	author		Q47154	Q10748	106388020	n79033010	Lucrèce	Lucretius Carus, Titus	biblissima:Q10748	phi0550	lccn+viaf+wikipedia		urn:cite:perseus:author.852.1	
+phi0588	Nepos, Cornelius	author		Q109594	Q3409	100219060	n50004515	Cornélius Népos	Nepos, Cornelius	biblissima:Q3409	phi0588	lccn+viaf+wikipedia		urn:cite:perseus:author.968.1	
+phi0620	Propertius, Sextus	author		Q8827	Q14294	100907186	n79042233	Properce	Propertius, Sextus	biblissima:Q14294	phi0620	lccn+viaf+wikipedia		urn:cite:perseus:author.1187.1	
+phi0631	Sallust	author		Q7170	Q15053	104162705	n79018348	Salluste	Sallust	biblissima:Q15053	phi0631	lccn+viaf+wikipedia		urn:cite:perseus:author.1237.1	
+phi0660	Tibullus	author		Q109598	Q16227	100219266	n78087625	Tibulle	Tibullus	biblissima:Q16227	phi0660	lccn+viaf+wikipedia		urn:cite:perseus:author.1409.1	
+phi0690	P. Vergilius Maro (Virgil)	author		Q1398	Q16458	8194433	n79014062	Virgile	Virgil	biblissima:Q16458	phi0690	lccn+viaf+wikipedia		urn:cite:perseus:author.1474.1	
+phi0692	Appendix Vergiliana	collective					n84208759	Appendix Vergiliana	Appendix Vergiliana	perseus:author.1735.1.mads.xml	phi0692			urn:cite:perseus:author.1735.1	
+phi0836	Celsus, Aulus Cornelius	author		Q312420	Q2813	100172872	n50034315	Celse	Celsus, Aulus Cornelius	biblissima:Q2813	phi0836	lccn+viaf+wikipedia		urn:cite:perseus:author.340.1	
+phi0845	Columella, Lucius Junius Moderatus	author		Q318317	Q3296	95243635	n80056875	Columelle	Columella, Lucius Junius Moderatus	biblissima:Q3296	phi0845	lccn+viaf		urn:cite:perseus:author.394.1	
+phi0860	Curtius Rufus, Quintus	author		Q5959	Q14468	73866222	n50034703	Quinte-Curce	Curtius Rufus, Quintus	biblissima:Q14468	phi0860	lccn+viaf		urn:cite:perseus:author.428.1	
+phi0893	Horace	author		Q6197	Q7077	100227522	n79081354	Horace	Horace	biblissima:Q7077	phi0893	lccn+viaf+wikipedia		urn:cite:perseus:author.748.1	
+phi0914	Titus Livius (Livy)	author		Q2039	Q16246	99942145	n79015690	Tite-Live	Livy	biblissima:Q16246	phi0914	lccn+viaf+wikipedia		urn:cite:perseus:author.840.1	
+phi0917	Lucan	author		Q188646	Q10700	100902938	n79089234	Lucain	Lucan	biblissima:Q10700	phi0917	lccn+viaf+wikipedia		urn:cite:perseus:author.847.1	
+phi0959	Ovid	author		Q7198	Q13091	88342447	n79041738	Ovide	Ovid	biblissima:Q13091	phi0959	lccn+viaf+wikipedia		urn:cite:perseus:author.1018.1	
+phi0969	Persius	author		Q332785	Q13428	100198157	n79060980	Perse	Persius	biblissima:Q13428	phi0969	lccn+viaf+wikipedia		urn:cite:perseus:author.1060.1	
+phi0972	Petronius Arbiter	author		Q47180	Q13471	95155909	n79142770	Pétrone	Petronius Arbiter	biblissima:Q13471	phi0972	lccn+viaf+wikipedia		urn:cite:perseus:author.1063.1	
+phi0975	Phaedrus	author		Q52166	Q83513	100219094	n50047685	Phèdre	Phaedrus	biblissima:Q83513	phi0975	lccn+viaf		urn:cite:perseus:author.1068.1	
+phi0978	Pliny, the Elder	author		Q82778	Q14206	100219162	n79042075	Pline l'Ancien	Pliny	biblissima:Q14206	phi0978	lccn+viaf+wikipedia		urn:cite:perseus:author.1141.1	
+phi1002	Quintilian	author		Q193769	Q14469	34451872	n80046563	Quintilien	Quintilian	biblissima:Q14469	phi1002	lccn+viaf+wikipedia		urn:cite:perseus:author.1209.1	
+phi1014	Seneca the Elder	author		Q273671	Q15197	23497389	n82166595	Sénèque l'Ancien	Seneca, Lucius Annaeus	biblissima:Q15197	phi1014	lccn+viaf+wikipedia		urn:cite:perseus:author.1271.1	
+phi1017,stoa0255	Seneca, Lucius Annaeus	author		Q2054	Q15194	90637919	n79004229	Sénèque	Seneca, Lucius Annaeus	biblissima:Q15194	seneca	lccn		urn:cite:perseus:author.1270.1	
+phi1020	Statius, P. Papinius (Publius Papinius)	author		Q243203	Q15459	100904338	n79108865	Stace	Statius, P. Papinius (Publius Papinius)	biblissima:Q15459	phi1020	lccn+viaf+wikipedia		urn:cite:perseus:author.1323.1	
+phi1035	Valerius Flaccus, Gaius	author		Q316090	Q2689	100899421	n84216357	Caius Valerius Flaccus	Valerius Flaccus, Gaius	biblissima:Q2689	phi1035	lccn+viaf		urn:cite:perseus:author.1447.1	
+phi1038	Valerius Maximus	author		Q379991	Q16373	25395604	n82097560	Valère Maxime	Valerius Maximus	biblissima:Q16373	phi1038	lccn+viaf+wikipedia		urn:cite:perseus:author.1448.1	
+phi1056	Vitruvius Pollio	author		Q47163	Q16465	23146462703827772135	n79043913	Vitruve	Vitruvius Pollio	biblissima:Q16465	phi1056	lccn+wikipedia		urn:cite:perseus:author.1476.1	
+phi1212	Apuleius	author		Q170512	Q1672	32115433	n80126286	Apulée	Apuleius	biblissima:Q1672	phi1212	lccn+viaf+wikipedia		urn:cite:perseus:author.160.1	
+phi1221	Augustus Emperor of Rome 63 B.C.-14 A.D.	author		Q1405	Q1952	18013086	n79033006	Auguste	Augustus	biblissima:Q1952	phi1221	lccn+viaf+wikipedia		urn:cite:perseus:author.237.1	
+phi1242	Florus, Lucius Annaeus	author		Q316483	Q10741	202323143	n84212566	Florus	Florus, Lucius Annaeus	biblissima:Q10741	phi1242	lccn+wikipedia		urn:cite:perseus:author.633.1	
+phi1254	Gellius, Aulus	author		Q294800	Q1998	100198334	n79142673	Aulu-Gelle	Gellius, Aulus	biblissima:Q1998	phi1254	lccn+viaf+wikipedia		urn:cite:perseus:author.659.1	
+phi1276	Juvenal	author		Q193800	Q9978	83985148	n79060985	Juvénal	Juvenal	biblissima:Q9978	phi1276	lccn+viaf+wikipedia		urn:cite:perseus:author.800.1	
+phi1294	Martial	author		Q2098	Q7092	8099277	n82013667	Martial	Martial	biblissima:Q7092	phi1294	lccn+viaf+wikipedia		urn:cite:perseus:author.897.1	
+phi1318	Pliny, the Younger	author		Q168707	Q14207	10638270	n79075182	Pline le Jeune	Pliny	biblissima:Q14207	phi1318	lccn+viaf+wikipedia		urn:cite:perseus:author.1142.1	
+phi1345	Silius Italicus, Tiberius Catius	author		Q316123	Q16225	27071645	n79120267	Silius Italicus	Silius Italicus, Tiberius Catius	biblissima:Q16225	phi1345	lccn+viaf+wikipedia		urn:cite:perseus:author.1288.1	
+phi1348	Suetonius	author		Q10133	Q15587	89599270	n50053072	Suétone	Suetonius	biblissima:Q15587	phi1348	lccn+viaf+wikipedia		urn:cite:perseus:author.1340.1	
+phi1351	Tacitus, Cornelius	author		Q2161	Q15658	100226923	n80145600	Tacite	Tacitus, Cornelius	biblissima:Q15658	phi1351	lccn+viaf+wikipedia		urn:cite:perseus:author.1357.1	
+phi2003	Apicius	author		Q117841	Q1639	191439325	n84238685	Marcus Gavius Apicius	Apicius	biblissima:Q1639	phi2003	lccn+viaf		urn:cite:perseus:author.139.1	
+phi2331	Scriptores Historiae Augustae	collective				176191341	n50004878	Histoire Auguste	Scriptores Historiae Augustae	viaf:176191341	phi2331			urn:cite:perseus:author.1743.1	
+stoa0023	Ammianus Marcellinus	author		Q172198	Q928	89594750	n80065875	Ammien Marcellin	Ammianus Marcellinus	biblissima:Q928	stoa0023	lccn+viaf+wikipedia		urn:cite:perseus:author.73.1	
+stoa0040	Augustine, Saint	author		Q8018	Q1966	66806872	n80126290	Augustin d’Hippone	Augustine	biblissima:Q1966	stoa0040	lccn+viaf+wikipedia		urn:cite:perseus:author.236.1	
+stoa0045	Ausonius, Decimus Magnus	author		Q234593	Q2007	109786483	n80128611	Ausone	Ausonius, Decimus Magnus	biblissima:Q2007	stoa0045	lccn+viaf+wikipedia		urn:cite:perseus:author.243.1	
+stoa0058	Boethius	author		Q102851	Q2566	10021896	n79029805	Boèce	Boethius	biblissima:Q2566	stoa0058	lccn+wikipedia		urn:cite:perseus:author.281.1	
+stoa0079	Cato, Marcus Porcius	author		Q180081	Q2801	99921050		Caton l'Ancien	Cato, Marcus Porcius	biblissima:Q2801	stoa0079	override			
+stoa0089	Claudian	author		Q205947	Q3218	246763674	n80098606	Claudien	Claudianus, Claudius	biblissima:Q3218	stoa0089	lccn+viaf+wikipedia		urn:cite:perseus:author.372.1	
+stoa0162	Jerome, Saint	author		Q44248	Q8844	95147024	n79124709	Jérôme de Stridon	Jerome	biblissima:Q8844	stoa0162	lccn+viaf+wikipedia		urn:cite:perseus:author.785.1	
+stoa0203	Minucius Felix, Marcus	author		Q319423	Q11229	61540251	n83165536	Minucius Félix	Minucius Felix, Marcus	biblissima:Q11229	stoa0203	lccn+viaf		urn:cite:perseus:author.939.1	
+stoa0238	Prudentius	author		Q347250	Q14305	310526583	n79063458	Prudence	Prudentius	biblissima:Q14305	stoa0238	lccn+wikipedia		urn:cite:perseus:author.1189.1	
+stoa0261	Sidonius Apollinaris	author		Q302936	Q15271	89203537	n85175817	Sidoine Apollinaire	Sidonius Apollinaris	biblissima:Q15271	stoa0261	lccn+viaf+wikipedia		urn:cite:perseus:author.1287.1	
+stoa0275	Tertullian	author		Q174929	Q15682	100226395	n79091867	Tertullien	Tertullian	biblissima:Q15682	stoa0275	lccn+viaf		urn:cite:perseus:author.1365.1	
+stoa0276	Pseudo-Tertullian	pseudo	stoa0275					Pseudo-Tertullien	Pseudo-Tertullian	perseus:local:stoa0276	pseudo-tertullian				
+	Sulpicia	author		Q257448		9183159477562227990002		Sulpicia	Sulpicia	extra:sulpicia	sulpicia	extra			phi0660.phi003
+	Pseudo-Seneca	pseudo	seneca			294784551		Pseudo-Sénèque	Pseudo-Seneca	extra:pseudo-seneca	pseudo-seneca	extra			phi1017.phi010
+stoa0054	Bede the Venerable	author		Q154938	Q2333	445173308561038980009		Bède le Vénérable	Beda Venerabilis	extra:stoa0054	stoa0054	extra			

@@ -7,3 +7,8 @@ results.*
 .venv
 livy-migration-plan.md
 .rngs
+
+__pycache__/
+*.pyc
+check.log
+pr-body.md
