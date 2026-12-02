@@ -49,19 +49,9 @@
 
 <encodingDesc>
  <p>Keyboarding</p>
- <refsDecl n="CTS">
-  <cRefPattern n="section" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-   <p>This pointer pattern extracts Chapter and Section</p>
-  </cRefPattern>
-  <cRefPattern n="chapter" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-   <p>This pointer pattern extracts Chapter</p>
-  </cRefPattern>
- </refsDecl>
-<refsDecl xml:id="CTS">
-  <citeStructure match="/TEI/text/body" use="@xml:base">
-    <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n">
-      <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
-    </citeStructure>
+<refsDecl n="default" default="true">
+  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter">
+    <citeStructure match="./div" use="@n" unit="section" delim="." />
   </citeStructure>
 </refsDecl>
 </encodingDesc>
@@ -81,7 +71,7 @@
   </teiHeader>
 
 
-<text xml:lang="lat"><body xml:base="urn:cts:latinLit:stoa0275.stoa009.perseus-lat2"><div type="edition" xml:lang="lat"><pb xml:id="p.2"/> 
+<text xml:lang="lat"><body><div type="edition" xml:lang="lat"><pb xml:id="p.2"/> 
 <div type="textpart" subtype="chapter" n="1">
 <div type="textpart" subtype="section" n="1"><p>Si non licet vobis, Romani imperii antistites, in aperto et edito, in ipso fere vertice civitatis praesidentibus ad iudicandum palam dispicere et coram examinare quid sit liquido in causa Christianorum, si ad hanc solam speciem auctoritas vestra de iustitiae diligentia in publico aut timet aut erubescit inquirere, si denique, quod proxime accidit, domesticis iudiciis nimis operata infestatio sectae huius obstruit defensioni, liceat veritati vel occulta via tacitarum litterarum ad aures vestras pervenire.</p></div>
 

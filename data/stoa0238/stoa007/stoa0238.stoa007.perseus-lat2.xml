@@ -52,30 +52,10 @@
       </fileDesc>
 
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="line"
-              matchPattern="(\w+).(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:l[@n='$3'])">
-               <p>This pointer pattern extracts book, section and line</p>
-            </cRefPattern>
-           <cRefPattern n="section"
-             matchPattern="(\w+).(\w+)"
-             replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-             <p>This pointer pattern extracts book and section</p>
-           </cRefPattern>
-           <cRefPattern n="book"
-             matchPattern="(\w+)"
-             replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-             <p>This pointer pattern extracts book</p>
-           </cRefPattern>
-         </refsDecl>
-         <refsDecl n="TEI.2">
-            <refState unit="card"/>
-         </refsDecl>
-            <refsDecl xml:id="CTS">
-              <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
-                  <citeStructure unit="line" delim="." match="l" use="@n"/>
+            <refsDecl n="default" default="true">
+              <citeStructure match="/TEI/text/body/div/div" use="@n" unit="book">
+                <citeStructure match="./div" use="@n" unit="section" delim=".">
+                  <citeStructure match="./l" use="@n" unit="line" delim="." />
                 </citeStructure>
               </citeStructure>
             </refsDecl>
@@ -96,7 +76,7 @@
 
 
    <text xml:lang="lat">
-      <body xml:base="urn:cts:latinLit:stoa0238.stoa007.perseus-lat2">
+      <body>
          <div xml:lang="lat"
               type="edition">
             <pb n="v.1.p.344"/>

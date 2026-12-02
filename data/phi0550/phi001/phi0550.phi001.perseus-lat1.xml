@@ -38,21 +38,9 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?>
 </fileDesc>
 
 <encodingDesc>
-   <refsDecl n="CTS">
-      <cRefPattern matchPattern="(\w+).(\w+)"
-                   replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:l[@n='$2'])" n="line">
-          <p>This pointer pattern extracts book and line</p>
-      </cRefPattern>
-      <cRefPattern matchPattern="(\w+)"
-                   replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])" n="book">
-          <p>This pointer pattern extracts book</p>
-      </cRefPattern>
-  </refsDecl>
-<refsDecl xml:id="CTS">
-  <citeStructure match="/TEI/text/body" use="@xml:base">
-    <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
-      <citeStructure unit="line" delim="." match="l" use="@n"/>
-    </citeStructure>
+<refsDecl n="default" default="true">
+  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="book">
+    <citeStructure match="./l" use="@n" unit="line" delim="." />
   </citeStructure>
 </refsDecl>
 </encodingDesc>
@@ -75,7 +63,7 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?>
   <change when="2003-12-05" who="mimno">card breaks not yet aligned</change>
 </revisionDesc>
 </teiHeader>
-<text xml:lang="lat"><body xml:base="urn:cts:latinLit:phi0550.phi001.perseus-lat1">
+<text xml:lang="lat"><body>
 <div type="edition" xml:lang="lat" >
 <div type="textpart" subtype="book" n="1">
 <head>Liber Primus</head>

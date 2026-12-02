@@ -47,21 +47,8 @@
         </fileDesc>
         
 	<encodingDesc>
-            <refsDecl n="CTS">
-                <cRefPattern n="fragment"
-                         matchPattern="(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts Book and Chapter</p>
-                </cRefPattern>
-            </refsDecl>
-            <refsDecl>
-                <refState unit="book" delim="."/>
-                <refState unit="fragment"/>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="fragment" delim=":" match=".//div[@subtype='fragment']" use="@n"/>
-                  </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div/div" use="@n" unit="fragment" />
                 </refsDecl>
 </encodingDesc>
         
@@ -79,7 +66,7 @@
     </teiHeader>
     
     
-    <text xml:lang="lat"><body xml:base="urn:cts:latinLit:phi1014.phi004.perseus-lat1"><div type="edition" xml:lang="lat">        
+    <text xml:lang="lat"><body><div type="edition" xml:lang="lat">        
 <pb n="p.526"/>
 <div type="textpart" n="1" subtype="book"><head>incertae sedis reliquiae</head>
     <div type="textpart" n="1" subtype="fragment"><cit><quote>nam memini iuuenis admodum inter Pomponium ac

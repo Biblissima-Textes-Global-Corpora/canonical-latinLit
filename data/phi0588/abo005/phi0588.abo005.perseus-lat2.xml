@@ -50,22 +50,9 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?>
           <p><!--&Perseus.OCR;-->Perseus</p>
         </correction>
       </editorialDecl>
-      <refsDecl>
-        <refState unit="life"/>
-        <refState n="chunk" unit="chapter"/>
-        <refState unit="section"/>
-      </refsDecl>
-      <refsDecl n="CTS">
-        <cRefPattern n="section" matchPattern="(\d+).(\d+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']//tei:seg[@n='$2'])">
-          <p>Extracts section and chapter from the text</p>
-        </cRefPattern>
-        <cRefPattern n="chapter" matchPattern="(\d+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-          <p>Extracts chapter from the text</p>
-        </cRefPattern>
-      </refsDecl>
-        <refsDecl xml:id="CTS">
-          <citeStructure match="/TEI/text/body" use="@xml:base">
-            <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n"/>
+        <refsDecl n="default" default="true">
+          <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter">
+            <citeStructure match=".//seg" use="@n" unit="section" delim="." />
           </citeStructure>
         </refsDecl>
 </encodingDesc>
@@ -85,7 +72,7 @@ schematypens="http://purl.oclc.org/dsdl/schematron"?>
     
   </teiHeader>
   <text xml:lang="lat">
-    <body xml:base="urn:cts:latinLit:phi0588.abo005.perseus-lat2">
+    <body>
       <div type="edition" xml:lang="lat">
       <div type="textpart" subtype="chapter" n="1">
       <p>

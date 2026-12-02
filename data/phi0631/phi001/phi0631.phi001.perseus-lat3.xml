@@ -42,23 +42,8 @@
             </sourceDesc>
         </fileDesc>
         <encodingDesc>
-        	<refsDecl>
-        		<refState unit="text"/>
-        		<refState unit="chapter"/>
-                <refState unit="section" />
-        	</refsDecl>
-            <refsDecl n="CTS">
-                <cRefPattern 
-                 n="chapter"
-                 matchPattern="(\d+)"
-                 replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts chapter</p>
-                </cRefPattern>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="chapter" delim=":" match="div/div[@subtype='chapter']" use="@n"/>
-                  </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter" />
                 </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -74,7 +59,7 @@
     <change who="Thibault Clérice" when="2016-11-10">CapiTainS Guidelines</change> 
     <change who="Thibault Clérice" when="2016-11-14">Bump URN</change> 
        </revisionDesc>
-    </teiHeader><text xml:lang="lat"> <body xml:base="urn:cts:latinLit:phi0631.phi001.perseus-lat3"> <pb n="p.2"/>
+    </teiHeader><text xml:lang="lat"> <body> <pb n="p.2"/>
         <div type="edition" xml:lang="lat">
 <div type="textpart" subtype="chapter" n="1">
      <head>C. Sallusti Crispi Catilinae Coniuratio</head>

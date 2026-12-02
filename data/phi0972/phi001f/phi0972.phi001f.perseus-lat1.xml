@@ -40,14 +40,8 @@
             </sourceDesc>
         </fileDesc>
         <encodingDesc>
-            <refsDecl>
-                <state delim="." unit="text"/>
-                <refState unit="section"/>
-            </refsDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="section" delim=":" match="div[@type='section']" use="@n"/>
-                  </citeStructure>
+                <refsDecl n="default" default="true">
+<citeStructure unit="section" match="/TEI/text/body/div[@type='section']" use="@n"/>
                 </refsDecl>
 </encodingDesc>
         <profileDesc>
@@ -70,7 +64,7 @@
     <respStmt><name>Stella Dee</name><resp>ed.</resp></respStmt>
     <item>split composite text and converted to unicode</item>
       </change>--><change when="2014-08-01" who="Stella Dee">edited markup</change></revisionDesc>
-    </teiHeader><text xml:lang="lat"><body xml:base="urn:cts:latinLit:phi0972.phi001f.perseus-lat1">
+    </teiHeader><text xml:lang="lat"><body>
 <div type="section" n="1"><head>I</head>
 <p><hi rend="italics">Servius ad Vergili Aen. III 57:</hi> <lemma>auri sacra fames</lemma> sacra id
 est execrabilis. Tractus est autem sermo ex more Gallorum. Nam Massilienses quotiens

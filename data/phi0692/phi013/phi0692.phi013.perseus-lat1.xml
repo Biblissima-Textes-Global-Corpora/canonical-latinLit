@@ -49,16 +49,9 @@
         <p>Keyboarding</p>
       </editorialDecl>
       
-      <refsDecl n="CTS">
-        <cRefPattern n="line" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div//tei:l[@n='$1'])">
-          <p>This pointer pattern extracts line.</p>
-        </cRefPattern>
-      </refsDecl>
       
-      <refsDecl xml:id="CTS">
-        <citeStructure match="/TEI/text/body" use="@xml:base" n="chunk" unit="work">
-          <citeStructure match="div/l" use="@n" unit="line" delim=":"/>
-        </citeStructure>
+      <refsDecl n="default" default="true">
+        <citeStructure match="/TEI/text/body/div//l" use="@n" unit="line" />
       </refsDecl>    
     </encodingDesc>
     
@@ -75,36 +68,36 @@
   </teiHeader>
   
   <text xml:lang="lat">
-    <body xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1">
+    <body>
       <div type="edition" n="urn:cts:latinLit:phi0692.phi013.perseus-lat1" xml:lang="lat">
         <lb/>
         <head>De Est et Non</head>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="1">Est et Non cuncti monosyllaba nota frequentant.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="2">his demptis nihil est hominum quod sermo uolutet.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="3">omnia in his et ab his sunt omnia, siue negoti</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="4">siue oti quicquam est, seu turbida siue quieta.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="5">alterutro pariter nonnumquam, saepe seorsis</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="6">obsistunt studiis, ut mores ingeniumque</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="7">et facilis uel difficilis contentio nata est.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="8">si consentitur, mora nulla, interuenit <q rend="single">Est, est</q>.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="9">sin controuersum, dissensio subiciet <q rend="single">Non</q>.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="10">hinc fora dissultant clamoribus, hinc furiosi</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="11">iurgia sunt circi, cuneati hinc tanta theatri</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="12">seditio et talis agitat quoque curia lites.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="13">coniugia et nati cum patribus ista quietis</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="14">uerba serunt studiis, salua pietate loquentes.</l>
+        <l n="1">Est et Non cuncti monosyllaba nota frequentant.</l>
+        <l n="2">his demptis nihil est hominum quod sermo uolutet.</l>
+        <l n="3">omnia in his et ab his sunt omnia, siue negoti</l>
+        <l n="4">siue oti quicquam est, seu turbida siue quieta.</l>
+        <l n="5">alterutro pariter nonnumquam, saepe seorsis</l>
+        <l n="6">obsistunt studiis, ut mores ingeniumque</l>
+        <l n="7">et facilis uel difficilis contentio nata est.</l>
+        <l n="8">si consentitur, mora nulla, interuenit <q rend="single">Est, est</q>.</l>
+        <l n="9">sin controuersum, dissensio subiciet <q rend="single">Non</q>.</l>
+        <l n="10">hinc fora dissultant clamoribus, hinc furiosi</l>
+        <l n="11">iurgia sunt circi, cuneati hinc tanta theatri</l>
+        <l n="12">seditio et talis agitat quoque curia lites.</l>
+        <l n="13">coniugia et nati cum patribus ista quietis</l>
+        <l n="14">uerba serunt studiis, salua pietate loquentes.</l>
        <lb/>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="15">hinc etiam placidis schola consona disciplinis</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="16">dogmaticas agitat lento certamine lites.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="17">hinc omnis certat dialectica turba sophorum.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="18">lux est. estne dies ergo? non conuenit istuc.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="19">nam facibus multis aut fulguribus quotiens lux</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="20">est nocturna homini, non est lux ista diei.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="21"><q rend="single">Est</q> et <q rend="single">Non</q> igitur quotiens lucem esse fatendum est,</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="22">sed non esse diem. mille hinc certamina surgunt.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="23">hinc rauci multi, qui talia commeditantes</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="24">murmure concluso rabiosa silentia rodunt.</l>
-        <l xml:base="urn:cts:latinLit:phi0692.phi013.perseus-lat1" n="25">qualis uita hominum, duo quam monosyllaba uersant!</l>
+        <l n="15">hinc etiam placidis schola consona disciplinis</l>
+        <l n="16">dogmaticas agitat lento certamine lites.</l>
+        <l n="17">hinc omnis certat dialectica turba sophorum.</l>
+        <l n="18">lux est. estne dies ergo? non conuenit istuc.</l>
+        <l n="19">nam facibus multis aut fulguribus quotiens lux</l>
+        <l n="20">est nocturna homini, non est lux ista diei.</l>
+        <l n="21"><q rend="single">Est</q> et <q rend="single">Non</q> igitur quotiens lucem esse fatendum est,</l>
+        <l n="22">sed non esse diem. mille hinc certamina surgunt.</l>
+        <l n="23">hinc rauci multi, qui talia commeditantes</l>
+        <l n="24">murmure concluso rabiosa silentia rodunt.</l>
+        <l n="25">qualis uita hominum, duo quam monosyllaba uersant!</l>
       </div>
     </body>
   </text>

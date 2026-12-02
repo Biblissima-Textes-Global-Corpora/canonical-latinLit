@@ -49,30 +49,12 @@
         </fileDesc>
         
         <encodingDesc>
-            <refsDecl n="CTS">
-                <cRefPattern n="line"
-                    matchPattern="(\w+).(\w+)"
-                    replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']//tei:l[@n='$2'])">
-                    <p>This pointer pattern extracts book and line</p>
-                </cRefPattern>
-                <cRefPattern n="Book"
-                    matchPattern="(\w+)"
-                    replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-                    <p>This pointer pattern extracts book</p>
-                </cRefPattern>
-            </refsDecl>
-            <refsDecl>
-                <refState unit="book" delim="."/>
-                <refState unit="line"/>
-            </refsDecl>
             <editorialDecl>
                 <quotation marks="none"/>
             </editorialDecl>
-                <refsDecl xml:id="CTS">
-                  <citeStructure match="/TEI/text/body" use="@xml:base">
-                    <citeStructure unit="book" delim=":" match="div[@subtype='book']" use="@n">
-                      <citeStructure unit="line" delim="." match="l" use="@n"/>
-                    </citeStructure>
+                <refsDecl n="default" default="true">
+                  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="Book">
+                    <citeStructure match=".//l" use="@n" unit="line" delim="." />
                   </citeStructure>
                 </refsDecl>
 </encodingDesc>	
@@ -111,7 +93,7 @@
         </revisionDesc>
     </teiHeader>
 <text xml:lang="lat" >
-    <body xml:base="urn:cts:latinLit:phi0690.phi003.perseus-lat2">
+    <body>
         <div type="edition"  xml:lang="lat" subtype="book">
 <div n="1" type="textpart" subtype="book">
 <milestone ed="p" n="1" unit="card"/>

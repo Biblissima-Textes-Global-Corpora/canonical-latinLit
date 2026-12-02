@@ -50,16 +50,6 @@
     <encodingDesc>
       <editorialDecl><p>Keyboarding</p></editorialDecl>
       
-      <refsDecl n="CTS">
-        <cRefPattern n="chapter" matchPattern="(\w+).(\w+)"
-          replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-          <p>This pointer pattern extracts book and chapter.</p>
-        </cRefPattern>
-        <cRefPattern n="book" matchPattern="(\w+)"
-          replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-          <p>This pointer pattern extracts book.</p>
-        </cRefPattern>
-      </refsDecl>
       
 <!--<refsDecl n="text=1"  doctype="TEI.2">
 <state unit="text"/>
@@ -67,11 +57,9 @@
 <state unit="chapter" n="chunk"/>
 <state unit="section"/>
 </refsDecl>-->
-<refsDecl xml:id="CTS">
-  <citeStructure match="/TEI/text/body" use="@xml:base">
-    <citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
-      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n" n="chunk"/>
-    </citeStructure>
+<refsDecl n="default" default="true">
+  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="book">
+    <citeStructure match="./div" use="@n" unit="chapter" delim="." />
   </citeStructure>
 </refsDecl>
 </encodingDesc>
@@ -90,7 +78,7 @@
   </teiHeader>
 
 <text xml:lang="lat">
-<body xml:base="urn:cts:latinLit:phi0448.phi002.perseus-lat3">
+<body>
 <div type="edition" xml:lang="lat">
 <pb n="p.2"/>
 <div type="textpart" subtype="book" n="1">

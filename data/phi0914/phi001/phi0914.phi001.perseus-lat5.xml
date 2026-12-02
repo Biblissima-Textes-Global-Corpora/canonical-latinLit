@@ -132,26 +132,13 @@
 			</sourceDesc>
 		</fileDesc>
 		<encodingDesc>
-			<refsDecl n="CTS">
-                    <cRefPattern n="section" matchPattern="(\w+).(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
-                        <p>This pointer pattern extracts book and chapter and section</p>
-                    </cRefPattern>
-                    <cRefPattern n="chapter" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
-                        <p>This pointer pattern extracts book and chapter</p>
-                    </cRefPattern>
-                    <cRefPattern n="book" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])">
-                        <p>This pointer pattern extracts book</p>
-                    </cRefPattern>
-                </refsDecl>
-		<refsDecl xml:id="CTS">
-				<citeStructure match="/TEI/text/body" use="@xml:base">
-					<citeStructure unit="book" delim=":" match="div/div[@subtype='book']" use="@n">
-						<citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
-							<citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
-						</citeStructure>
-					</citeStructure>
-				</citeStructure>
-			</refsDecl>
+		<refsDecl n="default" default="true">
+		  <citeStructure match="/TEI/text/body/div/div" use="@n" unit="book">
+		    <citeStructure match="./div" use="@n" unit="chapter" delim=".">
+		      <citeStructure match="./div" use="@n" unit="section" delim="." />
+		    </citeStructure>
+		  </citeStructure>
+		</refsDecl>
 		</encodingDesc>
 		<profileDesc>
 			<langUsage>
@@ -169,7 +156,7 @@
 		</revisionDesc>
 	</teiHeader>
 	<text xml:lang="lat">
-		<body xml:base="urn:cts:latinLit:phi0914.phi001.perseus-lat5">
+		<body>
 			<div type="edition" xml:lang="lat" n="urn:cts:latinLit:phi0914.phi001.perseus-lat5">
 			<div n="31" subtype="book" type="textpart" source="urn:cts:latinLit:phi0914.phi00131.perseus-lat1">
 				<div n="1" subtype="chapter" type="textpart">

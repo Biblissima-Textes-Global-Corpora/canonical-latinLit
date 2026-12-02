@@ -1,9 +1,6 @@
-<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Guidelines/DTD/tei2.dtd" [
-<!ENTITY % TEI.XML "INCLUDE">
-<!ENTITY % PersProse PUBLIC "-//Perseus P4//DTD Perseus Prose//EN" "http://www.perseus.tufts.edu/DTD/1.0/PersProse.dtd" >
-%PersProse;
-]>
-<TEI.2>
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
     <fileDesc>
       <titleStmt>
@@ -47,19 +44,10 @@
     </fileDesc>
 
     <encodingDesc>
-<refsDecl n="text=1"  doctype="TEI.2">
-<state unit="text"/>
-<state unit="book"/>
-<state unit="chapter" n="chunk"/>
-<state unit="section"/>
-</refsDecl>
-
-        <refsDecl xml:id="CTS">
-          <citeStructure match="/TEI/text/body" use="@xml:base">
-            <citeStructure match="div1[@type='chapter']" use="@n" unit="chapter" delim=":" n="chunk">
+<refsDecl n="default" default="true">
+<citeStructure match="/TEI/text/body/div/div[@subtype='chapter']" use="@n" unit="chapter" n="chunk">
               <citeStructure match="milestone[@unit='section']" use="@n" unit="section" delim="."/>
             </citeStructure>
-          </citeStructure>
         </refsDecl>
 </encodingDesc>
 
@@ -74,11 +62,12 @@
   </revisionDesc>
 </teiHeader>
 
- <text xml:lang="lat" id="stoa0079.stoa001.perseus-lat1"><body xml:base="urn:cts:latinLit:stoa0079.stoa001.perseus-lat1">
+ <text xml:lang="lat" id="stoa0079.stoa001.perseus-lat1"><body>
+<div type="edition" xml:lang="lat">
 
 
 <pb id="p.9"/>
-<div1 type="chapter" n="pr"><p>
+<div type="textpart" subtype="chapter" n="pr"><p>
 Est interdum praestare mercaturis rem quaerere, nisi
 tam periculosum sit, et item fenerari, si tam honestum
 sit. maiores nostri sic habuerunt et ita in legibus posiverunt,
@@ -94,9 +83,9 @@ gignuntur, maximeque pius quaestus stabilissimusque
 consequitur minimeque invidiosus, minimeque male
 cogitantes sunt qui in eo studio occupati sunt. nunc ut ad
 rem redeam, quod promisi institutum principium hoc erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="1"><milestone unit="section" n="1"/><p>Praedium quom parare cogitabis, sic in animo habeto,
+<div type="textpart" subtype="chapter" n="1"><milestone unit="section" n="1"/><p>Praedium quom parare cogitabis, sic in animo habeto,
 uti ne cupide emas neve opera tua parcas visere et ne
 satis habeas semel circumire. quotiens ibis, totiens magis
 placebit quod bonum erit. <milestone unit="section" n="2"/>vicini quo pacto niteant, id animum
@@ -128,9 +117,9 @@ agris optimoque loco iugera agri centum, vinea est
 hortus inriguus, tertio salictum, quarto oletum, quinto pratum,
 sexto campus frumentarius, septimo silva caedua,
 octavo arbustum, nono glandaria silva.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="2"><milestone unit="section" n="1"/><p> Pater familias ubi ad villam venit, ubi larem familiarem
+<div type="textpart" subtype="chapter" n="2"><milestone unit="section" n="1"/><p> Pater familias ubi ad villam venit, ubi larem familiarem
  salutavit, fundum eodem die, si potest, circumeat; si non
 eodem die, at postridie. ubi cognovit, quo modo fundus
 cultus siet operaque quae facta infectaque sient, postridie
@@ -172,9 +161,9 @@ lanam, pelles, plostrum vetus, ferramenta vetera,
 servum senem, servum morbosum, et siquid aliut supersit,
 vendat. patrem familias vendacem, non emacem esse
 oportet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="3"><milestone unit="section" n="1"/><p>Prima adulescentia patrem familiae agrum conserere
+<div type="textpart" subtype="chapter" n="3"><milestone unit="section" n="1"/><p>Prima adulescentia patrem familiae agrum conserere
 studere oportet. aedificare diu cogitare oportet, conserere
 cogitare non oportet, sed facere oportet. ubi aetas accessit
 ad annos XXXVI, tum aedificare oportet, si agrum consitum
@@ -202,9 +191,9 @@ loreos privos, vectes senos, fibulas duodenas, medipontos
 privos loreos. trochileas Graecanicas binis funibus sparteis
 <milestone unit="section" n="6"/> ducunt: orbiculis superioribus octonis, inferioribus senis
  citius duces: si rotas voles facere, tardius ducetur, sed minore
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="4"><milestone unit="section" n="1"/><p> labore. bubilia bona, bonas praesepis Faliscas
+<div type="textpart" subtype="chapter" n="4"><milestone unit="section" n="1"/><p> labore. bubilia bona, bonas praesepis Faliscas
 clatratas, clatros interesse oportet pede. si ita feceris, pabulum
 boves non eicient. villam urbanam pro copia aedificato.
 in bono praedio si bene aedificaveris, bene posiveris,
@@ -215,9 +204,9 @@ siveris peccare. si te libenter vicinitas videbit, facilius tua
 vendes, opera<del>s</del> facilius locabis, operarios facilius conduces:
  si aedificabis, operis, iumentis, materi<del>a</del>e adiuvabunt: siquid
 bona salute usus venerit, benigne defendent.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="5"><milestone unit="section" n="1"/><p> Haec erunt vilici officia. disciplina bona utatur. feriae
+<div type="textpart" subtype="chapter" n="5"><milestone unit="section" n="1"/><p> Haec erunt vilici officia. disciplina bona utatur. feriae
 serventur. alieno manum abstineat, sua servet diligenter.
 litibus familia supersedeat: siquis quid deliquerit, pro noxa
  bono modo vindicet. <milestone unit="section" n="2"/>familiae male ne sit, ne algeat, ne
@@ -273,9 +262,9 @@ ulmeam, querneam caedito per tempus: eam condito non
  peraridam, pabulum ovibus. item faenum cordum, sicilimenta
 de prato, ea arida condito. post imbrem autumnum
 rapinam, pabulum lupinumque serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="6"><milestone unit="section" n="1"/><p> Agrum quibus locis conseras, sic observari oportet. ubi
+<div type="textpart" subtype="chapter" n="6"><milestone unit="section" n="1"/><p> Agrum quibus locis conseras, sic observari oportet. ubi
 ager crassus et laetus est sine arboribus, eum agrum frumentarium
  esse oportet. idem ager si nebulosus est, rapa,
 raphanos, milium, panicum, id maxime seri oportet. in
@@ -309,12 +298,12 @@ conserito. qui locus crassus erit aut nebulosior,
 ibi Aminnium maius aut Murgentinum, Apicium, Lucanum
 serito. ceterae vites, miscellae maxime, in quemvis agrum
 conveniunt.
-<milestone unit="section" n="5"/></p></div1>
+<milestone unit="section" n="5"/></p></div>
 
-<div1 type="chapter" n="7"><milestone unit="section" n="1"/><p>Fundum suburbanum arbustum maxime convenit habere:
+<div type="textpart" subtype="chapter" n="7"><milestone unit="section" n="1"/><p>Fundum suburbanum arbustum maxime convenit habere:
 et ligna et virgae venire possunt, et domino erit qui
 utatur. in eodem fundo suum quidquid conseri oportet:
-vitem &dagger; c&ouml;pularia Aminnium minusculum <del>vino</del> et maius et
+vitem † cöpularia Aminnium minusculum <del>vino</del> et maius et
 <milestone unit="section" n="2"/>Apicium: uvae in olla in vinace<add>i</add>s conduntur: eadem in
 sapa, in musto, in lora recte conduntur. quas suspendas
 duracinas Aminnias maiores, vel ad fabrum ferrarium pro
@@ -329,9 +318,9 @@ conduntur vel virides in muria vel in lentisco contusae,
 vel orcites ubi nigrae erunt et siccae, sale confriato dies
 V: postea salem excutito, in sole ponito biduum, vel sine
 sale in defrutum condito. sorba in sapa condere vel siccare:
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="8"><milestone unit="section" n="1"/><p>arida facias. item pira facias. ficos mariscas in
+<div type="textpart" subtype="chapter" n="8"><milestone unit="section" n="1"/><p>arida facias. item pira facias. ficos mariscas in
 loco cretoso et aperto serito: Africanas et Herculaneas, Sacontinas,
 hibernas, Tellanas atras pediculo longo, eas in
 
@@ -346,16 +335,16 @@ bulbos Megaricos, murtum coniugulum et album et nigrum,
 Abellanas, Praenestinas, Graecas, haec facito uti serantur.
 fundum <add>sub</add>urbanum, et qui eum fundum solum habebit,
 ita paret itaque conserat, uti quam sollertissimum habeat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="9"><milestone unit="section" n="1"/><p> Salicta locis aquosis, umectis, umbrosis, propter amnes
+<div type="textpart" subtype="chapter" n="9"><milestone unit="section" n="1"/><p> Salicta locis aquosis, umectis, umbrosis, propter amnes
  ibi seri oportet; et id videto uti aut domino opus siet aut
 ut vendere possit. prata inrigiva, si aquam habebis, id potissimum
 facito: si aquam non habebis, sicca quam plurima
 facito. hoc est praedium quod ubi vis expedit facere.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="10"><milestone unit="section" n="1"/><p> Quo modo oletum agri iugera CCXL instruere oporteat.
+<div type="textpart" subtype="chapter" n="10"><milestone unit="section" n="1"/><p> Quo modo oletum agri iugera CCXL instruere oporteat.
  vilicum, vilicam, operarios quinque, bubulcos III, asinarium
 I, subulcum I, opilionem I, summa homines XIII: boves
 trinos, asinos ornatos clitellarios qui stercus vectent
@@ -390,9 +379,9 @@ I, telam togalem I, pilas II, pilum fabarium I, farrearium
 I, seminarium I, qui nucleos succernat I, modium I,
 semodium I: culcitas VIII, instragula VIII, pulvinos XVI,
 operimenta X, mappas III, centones pueris VI.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="11"><milestone unit="section" n="1"/><p>Quo modo vineae iugera C instruere oporteat. vilicum,
+<div type="textpart" subtype="chapter" n="11"><milestone unit="section" n="1"/><p>Quo modo vineae iugera C instruere oporteat. vilicum,
 vilicam, operarios X, bubulcum I, asinarium I, salictarium I,
 subulcum I, summa homines XVI: boves II, asinos plostrarios
 II, asinum molarium I: vasa torcula instructa III, dolia
@@ -425,18 +414,18 @@ VI, rutra IIII, rastros quadridentes II, crates stercorarias
 Amerinas XX, quala sataria vel alveos XL, palas
 ligneas XL, luntris II, culcitas IIII, instragula IIII, pulvinos
 VI, oper<add>i</add>menta VI, mappas III, centones pueris VI.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="12"><milestone unit="section" n="1"/><p> In torcularium quae opus sunt. vasis quinis prela
+<div type="textpart" subtype="chapter" n="12"><milestone unit="section" n="1"/><p> In torcularium quae opus sunt. vasis quinis prela
  temperata V, supervacanea III, suculas V, supervacaneam I,
 funes loreos V, subductarios V, melipontos V, troclias X,
 capistra V, assercula ubi prela sita sient V, serias III, vectes
 XL, fibulas XL constibilis ligneas, qui arbores conprimat,
  si dishiascent, et cuneos VI, trapetos V, cupas minusculas X,
 alveos X, palas ligneas X, rutra ferrea quinque.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="13"><milestone unit="section" n="1"/><p> In torcularium in usu quod opus est. urceum I, ahenum
+<div type="textpart" subtype="chapter" n="13"><milestone unit="section" n="1"/><p> In torcularium in usu quod opus est. urceum I, ahenum
 quod capiat Q. V, uncos ferreos III, orbem aheneum I,
 molas *, cribrum I, incerniculum I, securim I, scamnum I,
  seriam vinariam I, clavem torculari I, lectum stratum ubi
@@ -455,9 +444,9 @@ urnam quinquagenariam I, sextarium olearium I, labellum I,
 infidibula II, spongeas II, urceos fictiles II, urnales II, trullas
 ligneas II, claves cum clostris in cellas II, trutinam I, centumpondium
 incertum I et pondera cetera.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="14"><milestone unit="section" n="1"/><p>Villam aedificandam si locabis novam ab solo, faber
+<div type="textpart" subtype="chapter" n="14"><milestone unit="section" n="1"/><p>Villam aedificandam si locabis novam ab solo, faber
 haec faciat oportet. parietes omnes, uti iussitur, calce et
 caementis, pilas ex lapide angulari, tigna omnia, quae opus
 sunt, limina, postes, iugumenta, asseres, fulmentas, praesepis
@@ -490,9 +479,9 @@ parietes ex latere, iugumenta et antepagmenta quae
 domino haec quae supra pretia posita sunt: ex signo manipretium
  erit. loco pestilenti, ubi aestate fieri non potest,
 bono domino pars quarta preti accedat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="15"><milestone unit="section" n="1"/><p> Macerias ex calce caementis silice. uti dominus omnia
+<div type="textpart" subtype="chapter" n="15"><milestone unit="section" n="1"/><p> Macerias ex calce caementis silice. uti dominus omnia
 ad opus praebeat, altam P. V et columen P. I, crassam P. I S,
 longa<add>m</add> P. XIV, et uti sublinat locari oportet. parietes
  villae si locet in P. C, id est P. X quoquo versum, libellis
@@ -500,19 +489,19 @@ in ped. V et perticam I P. VIC. N. X. sesquipedalem parietem
 dominus fundamenta faciat et ad opus praebeat calcis in
 P. singulos <add>in</add> longitudinem <del>opus est</del> modium unum,
  harenae modios duos.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="16"><milestone unit="section" n="1"/><p> Calcem partiario coquendam qui dant, ita datur. perficit
+<div type="textpart" subtype="chapter" n="16"><milestone unit="section" n="1"/><p> Calcem partiario coquendam qui dant, ita datur. perficit
 et coquit et ex fornace calcem eximit calcarius et ligna
 conficit ad fornacem. dominus lapidem, ligna ad fornacem,
 quod opus siet, praebet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="17"><milestone unit="section" n="1"/><p> Robus materies, item ridica, ubi solstitium fuerit ad
+<div type="textpart" subtype="chapter" n="17"><milestone unit="section" n="1"/><p> Robus materies, item ridica, ubi solstitium fuerit ad
  brumam semper tempestiva est. cetera materies quae semen
 habet, cum semen maturum habet, tum tempestiva est.
 quae materies semen non habet, cum glubebit, tum tempestiva
-est. &dagger; eo, quia semen viride et maturum habet (id
+est. † eo, quia semen viride et maturum habet (id
  semen de cupresso, de pino quidvis anni legere possis),
 <milestone unit="section" n="2"/> item quidvis anni matura est et tempestiva. ibidem sunt
 nuces bimae, inde semen excidet, et anniculae, eae ubi
@@ -524,9 +513,9 @@ primum incipiunt maturae esse, postea usque adeo sunt
 
 plus menses VIII. hornotinae nuces virides sunt. ulmus,
 cum folia cadunt, tum iterum tempestiva est.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="18"><milestone unit="section" n="1"/><p>Torcularium si aedificare voles quadrinis vasis, uti
+<div type="textpart" subtype="chapter" n="18"><milestone unit="section" n="1"/><p>Torcularium si aedificare voles quadrinis vasis, uti
 contra ora sient, ad hunc modum vasa conponito. arbores
 crassas P. II, altas P. VIIII cum cardinibus, foramina longa
 P. III S exculpta digit. VI, ab solo foramen primum P. <milestone unit="section" n="2"/>I S,
@@ -580,9 +569,9 @@ adindito. eas ubi confixeris, clavis corneis occludito.
 in eum orbem tris catenas indito. eas catenas cum orbi<del>s</del>
  clavis ferreis corrigito. orbem ex ulmo aut ex corylo facito:
 si utrumque habebis, alternas indito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="19"><milestone unit="section" n="1"/><p> In vasa vinaria stipites arboresque binis pedibus altiores
+<div type="textpart" subtype="chapter" n="19"><milestone unit="section" n="1"/><p> In vasa vinaria stipites arboresque binis pedibus altiores
 facito, supra foramina arborum, pedem quaeque uti
 absiet, unae fibulae locum facito. semipedem quoquo versum
  in suculam sena foramina indito. foramen quod primum
@@ -594,9 +583,9 @@ porculum figere oportebit, uti in medio prelum recte situm
 inter arbores bene conveniat, digitum pollicem laxamenti
 facito. vectes longissimos P. XIIX, secundos P. XVI, tertios
 P. XV, remissarios P. XII, alteros P. X, tertios P. VIII.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="20"><milestone unit="section" n="1"/><p> Trapetum quo modo concinnare oporteat. columellam
+<div type="textpart" subtype="chapter" n="20"><milestone unit="section" n="1"/><p> Trapetum quo modo concinnare oporteat. columellam
  ferream, quae in miliario stat, eam rectam stare oportet in
 medio ad perpendiculum, cuneis salignis circumfigi oportet
 bene, eo plumbum effundere, caveat ni labet columella.
@@ -611,9 +600,9 @@ eos circumplumbato, caveto ne laxi sient. in cupam eos
 indito. cunicas solidas latas digitum pollicem facito, labeam
 bifariam faciat habea<add>n</add>t, quas figat clavis duplicibus, ne
 cadant.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="21"><milestone unit="section" n="1"/><p>Cupam facito P. X, tam crassam quam modioli postulabunt,
+<div type="textpart" subtype="chapter" n="21"><milestone unit="section" n="1"/><p>Cupam facito P. X, tam crassam quam modioli postulabunt,
 media<del>m</del> inter orbis quae convenia<del>n</del>t. crassam
 quam columella ferrea erit, eam mediam pertundito, uti
 <del>in</del> columellam indere possis. eo fistulam ferream indito,
@@ -645,9 +634,9 @@ cupam emito (??) IIII. cupam qui concinnet et modiolos
 qui indat et plumbet, operas fabri dumtaxat (??) VIII: idem
 trapetum oportet accommodet. summa sumpt<del>u</del>i (??) LXXII
 praeter adiutores.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="22"><milestone unit="section" n="1"/><p> Trapetum hoc modo accommodare oportet. librator uti
+<div type="textpart" subtype="chapter" n="22"><milestone unit="section" n="1"/><p> Trapetum hoc modo accommodare oportet. librator uti
  statuatur pariter ab labris. digitum minimum orbem abesse
 oportet ab solo mortari. orbes cavere oportet nequid
 mortarium terant. inter orbem et miliarium unum digitum
@@ -669,9 +658,9 @@ crassos P. I digitos III, altos P. I, foramen semipedem quoquo
 vorsum. eos cum advexeris, ex trapeto temperato. ii
 emuntur ad Rufri macerias (??) CXXC, temperantur (??) XXX.
  tantidem Pompeis emitur.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="23"><milestone unit="section" n="1"/><p> Fac ad vindemiam quae opus sunt ut parentur. vasa
+<div type="textpart" subtype="chapter" n="23"><milestone unit="section" n="1"/><p> Fac ad vindemiam quae opus sunt ut parentur. vasa
 laventur, corbulae sarciantur, picentur, dolia quae opus
 sunt picentur, quom pluet; quala parentur, sarciantur, far
  molatur, menae emantur, oleae caducae salliantur. <milestone unit="section" n="2"/>uvas
@@ -693,9 +682,9 @@ condeliquescat. <add>ubi</add> indideris defrutum aut marmor aut
 resinam, dies XX permisceto crebro, tribulato cotidie. tortivum
 mustum circumcidaneum suo cuique dolio dividito
 additoque pariter.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="24"><milestone unit="section" n="1"/><p>Vinum Graecum hoc modo fieri oportet. uvas Apicias
+<div type="textpart" subtype="chapter" n="24"><milestone unit="section" n="1"/><p>Vinum Graecum hoc modo fieri oportet. uvas Apicias
 percoctas bene legito. ubi delegeris, in eius musti culleum
 aquae marinae veteris Q. II <add>indito</add> vel salis puri modium:
 eum in fiscella suspendito sinitoque cum musto distabescat.
@@ -703,9 +692,9 @@ si helv<del>i</del>olum vinum facere voles, dimidium helv<del>i</del>oli, dimidi
 Apicii vini indito, defruti veteris partem tricesimam
 addito. quidquid vini defrutabis, partem tricesimam defruti
 addito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="25"><milestone unit="section" n="1"/><p>Quom vinum coctum erit et quom legetur, facito uti
+<div type="textpart" subtype="chapter" n="25"><milestone unit="section" n="1"/><p>Quom vinum coctum erit et quom legetur, facito uti
 servetur familiae primum suisque, facitoque studeas bene
 percoctum siccumque legere, ne vinum nomen perdat. vinaceos
 cotidie recentis succernito lecto restibus subtento, vel
@@ -713,9 +702,9 @@ crib<add>r</add>um illi<del>us</del> rei parato. eos conculcato in dolia picata
 vel in lacum vinarium picatum. id bene iubeto oblini, quod
 des bubus per hiemem. indidem, si voles, lavito paulatim.
 erit lor<del>e</del>a familiae quod bibat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="26"><milestone unit="section" n="1"/><p>Vindemia facta vasa torcula, corbulas, fiscinas, funis,
+<div type="textpart" subtype="chapter" n="26"><milestone unit="section" n="1"/><p>Vindemia facta vasa torcula, corbulas, fiscinas, funis,
 patibula, fibulas iubeto suo quidquid loco condi. dolia cum
 vino bis in die fac extergeantur, privasque scopulas in dolia
 facito habeas illi rei, qui labra doliorum circumfrices.
@@ -727,17 +716,17 @@ ubi erit lectum dies triginta, si bene deacinata erunt dolia,
 
 oblinito. si voles de faece demere vinum, tum erit ei rei
 optimum tempus.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="27"><milestone unit="section" n="1"/><p> Sementim facito, ocinum, viciam, faenum Graecum,
+<div type="textpart" subtype="chapter" n="27"><milestone unit="section" n="1"/><p> Sementim facito, ocinum, viciam, faenum Graecum,
 fabam, ervum, pabulum bubus. alteram et tertiam pabuli
  sationem facito. deinde alias fruges serito. scrobis in vervacto
 oleis, ulmis, vitibus, ficis: simul cum semine serito.
 si erit locus siccus, tum oleas per sementim serito, et quae
 ante satae erunt, teneras tum supputato et arbores ablaqueato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="28"><milestone unit="section" n="1"/><p> Oleas, ulmos, ficos, poma, vites, pinos, cupressos
+<div type="textpart" subtype="chapter" n="28"><milestone unit="section" n="1"/><p> Oleas, ulmos, ficos, poma, vites, pinos, cupressos
  cum seres, bene cum radicibus eximito cum terra sua quam
 plurima circumligatoque, uti ferre possis: in alveo aut in
 corbula ferri iubeto. caveto, quom ventus siet aut imber,
@@ -747,18 +736,18 @@ radicibus fini, deinde calcato pedibus bene, deinde festucis
 vectibusque calcato quam optime poteris: id erit ei rei
 primum. arbores crassiores digitis V quae erunt, eas praecisas
 serito oblinitoque fimo summas et foliis alligato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="29"><milestone unit="section" n="1"/><p> Stercus dividito sic. partem dimidiam in segetem,
+<div type="textpart" subtype="chapter" n="29"><milestone unit="section" n="1"/><p> Stercus dividito sic. partem dimidiam in segetem,
  ubi pabulum seras, invehito, et si ibi olea erit, simul ablaqueato
 stercusque addito: postea pabulum serito. partem
 quartam circum oleas ablaqueatas, quom maxime opus
 erit, addito terraque stercus operito. alteram quartam partem
  in pratum reservato idque, quom maxime opus erit,
 ubi favonius flabit, evehito luna silenti.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="30"><milestone unit="section" n="1"/><p> Bubus frondem ulmeam, populneam, querneam, ficulneam,
+<div type="textpart" subtype="chapter" n="30"><milestone unit="section" n="1"/><p> Bubus frondem ulmeam, populneam, querneam, ficulneam,
 usque dum habebis, dato. ovibus frondem viridem,
 usque dum habebis, praebeto: ubi sementim facturus eris.
 
@@ -769,9 +758,9 @@ usque dum habebis, praebeto: ubi sementim facturus eris.
 ibi oves delectato: et frondem usque ad pabula matura.
 pabulum aridum quod condideris in hieme<add>m</add> quam maxime
 conservato, cogitatoque hiemis quam longa siet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="31"><milestone unit="section" n="1"/><p>Ad oleam cogendam quae opus erunt parentur. vimina
+<div type="textpart" subtype="chapter" n="31"><milestone unit="section" n="1"/><p>Ad oleam cogendam quae opus erunt parentur. vimina
 matura, salix per tempus legatur, uti sit unde corbulae
 fiant et veteres sarciantur. fibulae unde fiant, aridae
 iligneae, ulmeae, nuceae, ficulneae, fac in stercus aut in
@@ -785,9 +774,9 @@ erit, cavetoque per <del>er</del>rorem trahas aut doles. quae materies
 semen non habebit, cum glube<add>bit</add>, tempestiva erit.
 vento austro caveto nequam materiem neve vinum tractes
 nisi necessario.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="32"><milestone unit="section" n="1"/><p>Vineas arboresque mature face incipias putare. vites
+<div type="textpart" subtype="chapter" n="32"><milestone unit="section" n="1"/><p>Vineas arboresque mature face incipias putare. vites
 propages <add>in</add> sulcos: susum vorsum, quod eius facere
 poteris, vitis facito uti ducas. arbores hoc modo putentur,
 rami uti divaricentur, quos relinques, et uti recte caedantur
@@ -797,9 +786,9 @@ ne nimium praestringas. arbores facito uti bene maritae
 sint vitesque uti satis multae adserantur et, sicubi opus
 erit, de arbore deiciantur, uti in terram deprimantur, et
 biennio post praecidito veteres.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="33"><milestone unit="section" n="1"/><p>Viniam sic facito uti curetur. vitem bene nodatam
+<div type="textpart" subtype="chapter" n="33"><milestone unit="section" n="1"/><p>Viniam sic facito uti curetur. vitem bene nodatam
 deligato recte, flexuosa uti ne sit, susum vorsum semper
 ducito, quod eius poteris. vinarios custodesque recte relinquito.
 
@@ -828,9 +817,9 @@ circum capita sarito.
 <milestone unit="section" n="5"/> Salictum suo tempore caedito, glubito arteque alligato.
  librum conservato, cum opus erit in vinea, ex eo in aquam
 coicito, alligato. vimina, unde corbulae fiant, conservato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="34"><milestone unit="section" n="1"/><p> Redeo ad sementim. ubi quisque locus frigidissimus
+<div type="textpart" subtype="chapter" n="34"><milestone unit="section" n="1"/><p> Redeo ad sementim. ubi quisque locus frigidissimus
 aquosissimusque erit, ibi primum serito. in caldissimis
 locis sementim postremum fieri oportet. terram cave
  cariosam tractes. <milestone unit="section" n="2"/>ager rubricosus et terra pulla, materina,
@@ -838,9 +827,9 @@ locis sementim postremum fieri oportet. terram cave
 bonum fiet. in creta et uligine et rubrica et ager qui aquosus
 erit, semen adoreum potissimum serito. quae loca
 sicca et non <add>h</add>erbosa erunt, aperta ab umbra, ibi triticum
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="35"><milestone unit="section" n="1"/><p> serito. fabam in locis validis non calamitosis serito.
+<div type="textpart" subtype="chapter" n="35"><milestone unit="section" n="1"/><p> serito. fabam in locis validis non calamitosis serito.
 
 
 <pb id="p.29"/>
@@ -854,17 +843,17 @@ trimestre<del>m</del>, quo in loco sementim maturam facere non
 potueris et qui locus restibilis crassitudine fieri poterit, seri
 oportet. rapinam et coles rapicii unde fiant et raphanum
 in loco stercorato bene aut in loco crasso serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="36"><milestone unit="section" n="1"/><p>Quae segetem stercorent. stercus columbinum spargere
+<div type="textpart" subtype="chapter" n="36"><milestone unit="section" n="1"/><p>Quae segetem stercorent. stercus columbinum spargere
 oportet in pratum vel in <add>h</add>ortum vel in segetem.
 caprinum, ovillum, bubulum, item ceterum stercus omne
 sedulo conservato. amurca<add>m</add> spargas vel inriges ad arbores:
 circum capita maiora amphoras, ad minora urnas
 cum aquae dimidio addito, ablaqueato prius non alte.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="37"><milestone unit="section" n="1"/><p>Quae mala in segete sint. si cariosam terram tractes.
+<div type="textpart" subtype="chapter" n="37"><milestone unit="section" n="1"/><p>Quae mala in segete sint. si cariosam terram tractes.
 cicer, quod vellitur et quod salsum est, eo malum est.
 hordeum, faenum Graecum, ervum, haec omnia segetem
 exsugunt et omnia quae velluntur. nucleos in segetem ne
@@ -895,9 +884,9 @@ neu tangas, si potes, nisi siccam neu gelidam neu rorulentam.
 destringas. de vinea et arboribus putatis sarmenta degere
  et fascinam face et vitis et ligna in caminum ficulna et
 codicillos domino in acervum conpone.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="38"><milestone unit="section" n="1"/><p> Fornacem calcariam pedes latam X facito, altam
+<div type="textpart" subtype="chapter" n="38"><milestone unit="section" n="1"/><p> Fornacem calcariam pedes latam X facito, altam
 pedes XX, usque ad pedes tres summam latam redigito.
 si uno praefurnio coques, lacunam intus magnam facito,
  uti satis siet ubi cinerem concipiat, ne foras sit educendus.
@@ -927,9 +916,9 @@ Si ligna et virgas non poteris vendere neque lapidem
 habebis, unde calcem coquas, de lignis carbones coquito,
 virgas et sarmenta, quae tibi usioni supererunt, in segete
 conburito. ubi eas conbusseris, ibi papaver serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="39"><milestone unit="section" n="1"/><p>Vbi tempestates malae erunt, cum opus fieri non
+<div type="textpart" subtype="chapter" n="39"><milestone unit="section" n="1"/><p>Vbi tempestates malae erunt, cum opus fieri non
 poterit, stercus in stercilinum egerito. bubile, ovile, cohortem,
 villam bene purgato. dolia plumbo vincito vel materie
 quernea virisicca alligato. si bene sarseris aut bene alligaveris
@@ -945,9 +934,9 @@ conterito idque inducito.
 Per imbrem in villa<del>m</del> quaerito quid fieri possit. ne
 cessetur, munditias facito. cogitato, si nihil fiet, nihilo
 minus sumptum futurum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="40"><milestone unit="section" n="1"/><p>Per ver haec fieri oportet. sulcos et scrobes fieri, seminariis,
+<div type="textpart" subtype="chapter" n="40"><milestone unit="section" n="1"/><p>Per ver haec fieri oportet. sulcos et scrobes fieri, seminariis,
 vitiariis locum verti, vites propagari, in locis crassis
 et umectis ulmos, ficos, poma, oleas seri oportet. ficos,
 oleas, mala, pira, vites inseri oportet luna silenti post meridiem
@@ -977,9 +966,9 @@ circumligato, luto de<del>m</del>psto stirpem oblinito digitos
 aqua in librum permanet. eam linguam insuper libro alligato,
 ne cadat. postea stramentis circumdato alligatoque,
 ne gelus noceat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="41"><milestone unit="section" n="1"/><p> Vitis insitio una est per ver, altera est cum uva floret,
+<div type="textpart" subtype="chapter" n="41"><milestone unit="section" n="1"/><p> Vitis insitio una est per ver, altera est cum uva floret,
  ea optuma est. pirorum ac malorum insitio per ver et per
 solstitium dies l et per vindemiam. oleae et ficorum insitio
  est per ver. <milestone unit="section" n="2"/>vitem sic inserito: praecidito quam inseres,
@@ -996,9 +985,9 @@ facito sint longi pedes binos, eos in terram demittito replicatoque
 ad vitis caput, medias vitis vinclis in terram
 defigito terraque operito. haec omnia luto depsto oblinito,
  alligato integitoque ad eundem modum, tamquam oleas.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="42"><milestone unit="section" n="1"/><p> Ficos et oleas altero modo. quod genus aut ficum
+<div type="textpart" subtype="chapter" n="42"><milestone unit="section" n="1"/><p> Ficos et oleas altero modo. quod genus aut ficum
 aut oleam esse voles, inde librum scalpro eximito, alterum
 librum cum gemma de eo fico, quod genus esse voles,
 eximito, adponito in eum locum unde exicaveris in alterum
@@ -1009,9 +998,9 @@ eximito, adponito in eum locum unde exicaveris in alterum
 genus facitoque uti conveniat. librum longum facito digitos
 III S, latum digitos III. ad eundem modum oblinito,
 integito, uti cetera.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="43"><milestone unit="section" n="1"/><p>Sulcos, si locus aquosus erit, alveatos esse oportet,
+<div type="textpart" subtype="chapter" n="43"><milestone unit="section" n="1"/><p>Sulcos, si locus aquosus erit, alveatos esse oportet,
 latos summos pedes tres, altos pedes quattuor, infimum
 latum P. I et palmum. eos lapide consternito: si lapis non
 erit, perticis saligneis viridibus controversus conlatis consternito:
@@ -1023,17 +1012,17 @@ vinea cito crescat et olea, quam severis, semel in mense
 sulcos et circum capita oleaginea quot mensibus, usque
 donec trimae erunt, fodere oportet. eodem modo ceteras
 arbores procurato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="44"><milestone unit="section" n="1"/><p>Olivetum diebus XV ante aequinoctium vernum incipito
+<div type="textpart" subtype="chapter" n="44"><milestone unit="section" n="1"/><p>Olivetum diebus XV ante aequinoctium vernum incipito
 putare. ex eo die dies XLV recte putabis. id hoc
 modo putato. qua locus recte ferax erit, quae arida erunt,
 et siquid ventus interfregerit, ea omnia eximito. qua locus
 ferax non erit, id plus concidito aratoque. bene enodato
 stirpesque levis facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="45"><milestone unit="section" n="1"/><p>Taleas oleagineas, quas in scrobe saturus eris, tripedaneas
+<div type="textpart" subtype="chapter" n="45"><milestone unit="section" n="1"/><p>Taleas oleagineas, quas in scrobe saturus eris, tripedaneas
 decidito diligenterque tractato, ne liber laboret, cum
 dolabis aut secabis. quas in seminario saturus eris, pedalis
 facito, eas sic inserito. locus bipalio subactus siet beneque
@@ -1051,9 +1040,9 @@ sunt, tum denique maturae sunt, ubi liber sese vertet.
 si in scrobibus aut in sulcis seres, ternas taleas ponito easque
 divaricato, supra terram ne plus IIII digitos transvorsos
 emineant; vel oculos serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="46"><milestone unit="section" n="1"/><p> Seminarium ad hunc modum facito. locum quam
+<div type="textpart" subtype="chapter" n="46"><milestone unit="section" n="1"/><p> Seminarium ad hunc modum facito. locum quam
  optimum et apertissimum et stercorosissimum poteris et
 quam simillimum genus terrae eae, ubi semina positurus
 eris, et uti ne nimis longe semina ex seminario ferantur,
@@ -1064,18 +1053,18 @@ poteris, malleo aut matiola adigito. digitum supra terram
 facito semina emineant fimoque bubulo summam taleam
 oblinito signumque aput taleam adponito crebroque sarito,
  si voles cito semina crescant. ad eundem modum alia semina serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="47"><milestone unit="section" n="1"/><p> Harundinem sic serito: ternos pedes oculos disponito.
+<div type="textpart" subtype="chapter" n="47"><milestone unit="section" n="1"/><p> Harundinem sic serito: ternos pedes oculos disponito.
 Vitiarium eodem modo facito seritoque. ubi vitis bima
 erit, resicato: ubi trima erit, eximito. si pecus pascetur,
  ubi vitem serere voles, ter prius resicato, quam ad arborem
 ponas. ubi V nodo<add>s</add> veteres habebit, tum ad arborem
 ponito. quotannis porrinam serito, quotannis habebis quod
 ex<del>s</del>imas.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="48"><milestone unit="section" n="1"/><p> Pomarium seminarium ad eundem modum atque
+<div type="textpart" subtype="chapter" n="48"><milestone unit="section" n="1"/><p> Pomarium seminarium ad eundem modum atque
  oleagineum facito. suum quidquid genus talearum serito.
 Semen cupressi ubi seres, bipalio vertito. vere primo
  serito. <milestone unit="section" n="2"/>porcas pedes quinos latas facito, eo stercus minutum
@@ -1096,18 +1085,18 @@ velles, cupressos simul evelles.
 <milestone unit="section" n="3"/>Ad eundem modum semen pirorum, malorum serito tegitoque.
 nuces pineas ad eundem modum nisi tamquam
 alium serito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="49"><milestone unit="section" n="1"/><p>Vineam veterem si in alium locum transferre voles,
+<div type="textpart" subtype="chapter" n="49"><milestone unit="section" n="1"/><p>Vineam veterem si in alium locum transferre voles,
 dumtaxat brachium crassam licebit. primum deputato, binas
 gemmas ne amplius relinquito. <milestone unit="section" n="2"/>ex radicibus bene exfodito,
 usque radices persequito et caveto ne radices saucies.
 ita uti fuerit, ponito in scrobe aut in sulco operitoque et
 bene occulcato, eodemque modo vineam statuito, alligato
 flexatoque, uti fuerit, crebroque fodito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="50"><milestone unit="section" n="1"/><p>Prata primo vere stercerato luna silenti. quae inrigiva
+<div type="textpart" subtype="chapter" n="50"><milestone unit="section" n="1"/><p>Prata primo vere stercerato luna silenti. quae inrigiva
 non erunt, ubi favonius flare coeperit, cum prata defendes,
 depurgato herbasque malas omnis radicitus effodito.
 <milestone unit="section" n="2"/>Vbi vineam deputaveris, acervum lignorum virgarumque
@@ -1118,17 +1107,17 @@ Vbi daps profanata comestaque erit, verno arare incipito.
 ea loca primum arato, quae siccissima erunt, et quae
 crassissima et aquosissima erunt, ea postremum arato, dum
 ne prius obdurescant.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="51"><milestone unit="section" n="1"/><p>Propagatio pomorum, aliarum arborum. ab arbore abs
+<div type="textpart" subtype="chapter" n="51"><milestone unit="section" n="1"/><p>Propagatio pomorum, aliarum arborum. ab arbore abs
 terra pulli qui nascentur, eos in terram deprimito extollitoque
 primorem partem, uti radicem capiat: inde biennio
 post effodito seritoque. ficum, oleam, malum Punicum,
 Cotone<add>u</add>m aliaque mala omnia, laurum, murtum, nuces
 Praenestinas, platanum, haec omnia a capite propagari
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="52"><milestone unit="section" n="1"/><p>eximique serique eodem modo oportet. quae diligentius
+<div type="textpart" subtype="chapter" n="52"><milestone unit="section" n="1"/><p>eximique serique eodem modo oportet. quae diligentius
 propagari voles, in aullas aut in qualos pertusos propagari
 oportet et cum iis in scrobem deferri oportet. in arboribus,
 
@@ -1144,15 +1133,15 @@ relinquito. ubi bimum fuerit, ramum sub qualo
  calix erit, conquassato. cum eo qualo aut calice in scrobem
 ponito. eodem modo vitem facito, eam anno post praecidito
 seritoque cum qualo. hoc modo quod genus vis propagabis.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="53"><milestone unit="section" n="1"/><p> Faenum, ubi tempus erit, secato cavetoque ne sero
+<div type="textpart" subtype="chapter" n="53"><milestone unit="section" n="1"/><p> Faenum, ubi tempus erit, secato cavetoque ne sero
  seces. priusquam semen maturum siet, secato, et quod
 optimum faenum erit, seorsum condito, per ver cum arabunt,
 antequam ocinum des, quod edint <add>boves</add>.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="54"><milestone unit="section" n="1"/><p> Bubus pabulum hoc modo parari darique oportet. ubi
+<div type="textpart" subtype="chapter" n="54"><milestone unit="section" n="1"/><p> Bubus pabulum hoc modo parari darique oportet. ubi
  sementim patraveris, glandem parari legique oportet et in
 aquam conici. inde semodios singulis bubus in dies dari
 oportet, et si non laborabunt, pascantur satius erit, aut
@@ -1180,20 +1169,20 @@ cum non arabunt, pasci non oportet. nam viride<del>m</del> cum
 
 edunt, semper id expectant, et fiscellas habere oportet, ne
 herbam sectentur, cum arabunt.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="55"><milestone unit="section" n="1"/><p>Ligna domino in tabulato condito, codicillos oleagineos,
+<div type="textpart" subtype="chapter" n="55"><milestone unit="section" n="1"/><p>Ligna domino in tabulato condito, codicillos oleagineos,
 radices in acervo sub dio metas facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="56"><milestone unit="section" n="1"/><p>Familiae cibaria. qui opus facient per hiemem tritici
+<div type="textpart" subtype="chapter" n="56"><milestone unit="section" n="1"/><p>Familiae cibaria. qui opus facient per hiemem tritici
 modios IIII, per aestatem modios IIII S, vilico, vilicae, epistatae,
 opilioni modios III, conpeditis per hiemem panis
 P. IIII, ubi vineam fodere coeperint, panis P. V, usque adeo
 dum ficos esse coeperint, deinde ad P. IIII redito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="57"><milestone unit="section" n="1"/><p>Vinum familiae. ubi vindemia facta erit, loram bibant
+<div type="textpart" subtype="chapter" n="57"><milestone unit="section" n="1"/><p>Vinum familiae. ubi vindemia facta erit, loram bibant
 menses tres: mense quarto heminas in dies, id est in mense
 congios II S: mense quinto, sexto, septimo, octavo in dies
 sextarios, id est in mense congios quinque: nono, decimo,
@@ -1203,23 +1192,23 @@ in singulos homines congios <add>III S</add>: summa vini in
 homines singulos inter annum Q. VII. conpeditis, uti quidquid
 operis facient, pro portione addito: eos non est nimium
 in annos singulos vini Q. X ebibere.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="58"><milestone unit="section" n="1"/><p>Pulmentarium familiae. oleae caducae quam plurimum
+<div type="textpart" subtype="chapter" n="58"><milestone unit="section" n="1"/><p>Pulmentarium familiae. oleae caducae quam plurimum
 condito. postea oleas tempestivas, unde minimum
 olei fieri poterit, eas condito, parcito, uti quam diutissime
 durent. ubi oleae comesae erunt, hallecem et acetum dato.
 oleum dato in menses uni cuique S. I. salis uni cuique in
 anno modium satis est.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="59"><milestone unit="section" n="1"/><p>Vestimenta familiae. tunicam P. III S, saga alternis
+<div type="textpart" subtype="chapter" n="59"><milestone unit="section" n="1"/><p>Vestimenta familiae. tunicam P. III S, saga alternis
 annis. quotiens cuique tunicam aut sagum dabis, prius
 veterem accipito, unde centones fiant. sculponias bonas
 alternis annis dare oportet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="60"><milestone unit="section" n="1"/><p>Bubus cibaria annua in iuga singula lupini modios centum
+<div type="textpart" subtype="chapter" n="60"><milestone unit="section" n="1"/><p>Bubus cibaria annua in iuga singula lupini modios centum
 
 
 
@@ -1229,9 +1218,9 @@ viginti aut glandis modios CCXL, faeni pondo I(??)XX,
 ocini *, fabae (??). XX, viciae (??). XXX. praeterea granatui
 videto uti satis viciae seras. pabulum cum seres, multas
  sationes facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="61"><milestone unit="section" n="1"/><p> Quid est agrum bene colere? bene arare. quid secundum?
+<div type="textpart" subtype="chapter" n="61"><milestone unit="section" n="1"/><p> Quid est agrum bene colere? bene arare. quid secundum?
 arare. quid tertium? stercorare.
 Qui oletum saepissime et alt<add>issime miscebit, is tenu</add>issimas
 radices exarabit. si male arabit, radices susum abibunt,
@@ -1242,19 +1231,19 @@ diligenter eximere semina et per tempus radices quam
 plurimas cum terra ferre; ubi radices bene operueris, calcare
 bene, ne aqua noceat. siquis quaeret, quod tempus oleae
  serendae siet, agro sicco per sementim, agro laeto per ver.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="62"><milestone unit="section" n="1"/><p> Quot iuga boverum, mulorum, asinorum habebis, totidem
+<div type="textpart" subtype="chapter" n="62"><milestone unit="section" n="1"/><p> Quot iuga boverum, mulorum, asinorum habebis, totidem
 plostra esse oportet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="63"><milestone unit="section" n="1"/><p> Funem torculum esse oportet extentum pedes LV,
+<div type="textpart" subtype="chapter" n="63"><milestone unit="section" n="1"/><p> Funem torculum esse oportet extentum pedes LV,
 funem loreum in plostrum P. LX, lora retinacula longa P.
  XXVI, subiugia in plostrum P. XIIX, funiculum P. XV, in
 arat<add>r</add>um subiugia lora P. XVI, funiculum P. VIII.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="64"><milestone unit="section" n="1"/><p> Olea ubi matura erit, quam primum cogi oportet,
+<div type="textpart" subtype="chapter" n="64"><milestone unit="section" n="1"/><p> Olea ubi matura erit, quam primum cogi oportet,
 quam minimum in terra et in tabulato esse oportet. in
 terra et in tabulato putescit. leguli volunt uti olea caduca
  quam plurima sit, quo plus legatur; factores, ut in tabulato
@@ -1270,9 +1259,9 @@ olei efficiet et melius. olea quae diu fuerit in terra aut in
 
 bis in die depleto. nam oleum quam diutissime in amurca
 et in fracibus erit, tam deterrimum erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="65"><milestone unit="section" n="1"/><p>Oleum viride sic facito. oleam quam primum ex terra
+<div type="textpart" subtype="chapter" n="65"><milestone unit="section" n="1"/><p>Oleum viride sic facito. oleam quam primum ex terra
 tollito. si inquinata erit, lavito, a foliis et stercore purgato.
 postridie aut post diem tertium, quam lecta erit, facito.
 olea ubi nigra erit, stringito. quam acerbissima olea oleum
@@ -1281,9 +1270,9 @@ oleum fieri maxime expediet. si gelicidia erunt, cum oleam
 coges, triduum atque quatriduum post oleum facito. eam
 oleam, si voles, sale spargito. quam calidissimum torcularium
 et cellam habeto.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="66"><milestone unit="section" n="1"/><p>Custodis et capulatoris officia. servet diligenter cellam
+<div type="textpart" subtype="chapter" n="66"><milestone unit="section" n="1"/><p>Custodis et capulatoris officia. servet diligenter cellam
 et torcularium. caveat quam minimum in torcularium et
 in cellam introeatur. quam mundissime purissimeque fiat.
 vaso aheneo neque nucleis ad oleum ne utatur. nam si
@@ -1294,9 +1283,9 @@ continuo capulator conca oleum, quam diligentissime poterit,
 in labrum primum indito, inde in alterum dolium indito.
 de iis labris fraces amurcamque semper subtrahito. cum
 oleum sustuleris de cortina, amurcam deorito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="67"><milestone unit="section" n="1"/><p>Item custodis officia. qui in torculario erunt vasa
+<div type="textpart" subtype="chapter" n="67"><milestone unit="section" n="1"/><p>Item custodis officia. qui in torculario erunt vasa
 pura habeant curentque uti olea bene perficiatur beneque
 siccetur. ligna in torculario ne caedant. oleum frequenter
 capiant. factoribus det in <add>singulos</add> factus olei sextarios
@@ -1310,16 +1299,16 @@ in torculario et in cella caveat diligenter nequid olei subripiatur.
 
 <pb id="p.40"/>
 
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="68"><milestone unit="section" n="1"/><p> Vbi vindemia et oletas facta erit, prela extollito;
+<div type="textpart" subtype="chapter" n="68"><milestone unit="section" n="1"/><p> Vbi vindemia et oletas facta erit, prela extollito;
 funes torculos, melipontos, subductarios in carnario aut in
 prelo suspendito; orbes, fibulas, vectes, scutulas, fiscinas,
 corbulas, quala, scalas, patibula, omnia quis usus erit, in
  suo quidque loco reponito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="69"><milestone unit="section" n="1"/><p> Dolia olearia nova sic inbuito. amurca inpleto
+<div type="textpart" subtype="chapter" n="69"><milestone unit="section" n="1"/><p> Dolia olearia nova sic inbuito. amurca inpleto
 dies VII, facito ut amurcam cotidie suppleas. postea amurcam
  eximito et arfacito. <milestone unit="section" n="2"/>ubi arebit, cummim pridie in aquam
 infundito, eam postridie diluito. postea dolium calfacito
@@ -1327,9 +1316,9 @@ infundito, eam postridie diluito. postea dolium calfacito
 facito calescat. ubi temperate tepebit, tum cummim indito,
 postea linito. si recte leveris, in dolium quinquagenarium
 cummim P. IIII satis erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="70"><milestone unit="section" n="1"/><p> Bubus medicamentum. si morbum metues, sanis dato
+<div type="textpart" subtype="chapter" n="70"><milestone unit="section" n="1"/><p> Bubus medicamentum. si morbum metues, sanis dato
  salis micas tres, folia laurea III, porri fibras III, ulpici spicas
 III, alii spicas III, turis grana tria, herbae Sabinae plantas
 tres, rutae folia tria, vitis albae caules III, fabulos albos
@@ -1338,48 +1327,48 @@ III, carbones vivos III, vini S. III. haec omnia sublimiter
  de ea potione uni cuique bovi dato. ita dividito, cum ter
 uni cuique dederis, omnem absumas, bosque ipsus et qui
 dabit facito ut uterque sublimiter stent. vaso ligneo dato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="71"><milestone unit="section" n="1"/><p> Bos si aegrotare coeperit, dato continuo ei unum
+<div type="textpart" subtype="chapter" n="71"><milestone unit="section" n="1"/><p> Bos si aegrotare coeperit, dato continuo ei unum
 ovum gallinaceum crudum: integrum facito devoret. postridie
  caput ulpici conterito cum hemina vini facitoque ebibat.
 sublimiter terat et vaso ligneo det, bosque ipsus et
 qui dabit sublimiter stet. ieiunus ieiuno bovi dato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="72"><milestone unit="section" n="1"/><p> Boves ne pedes subterant, priusquam in viam quoquam
+<div type="textpart" subtype="chapter" n="72"><milestone unit="section" n="1"/><p> Boves ne pedes subterant, priusquam in viam quoquam
 ages, pice liquida cornua infima unguito.
 
 
 
 <pb id="p.41"/>
 
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="73"><milestone unit="section" n="1"/><p>Vbi uvae variae coeperint fieri, bubus medicamentum
+<div type="textpart" subtype="chapter" n="73"><milestone unit="section" n="1"/><p>Vbi uvae variae coeperint fieri, bubus medicamentum
 dato quotannis, uti valeant. pellem anguinam ubi videris,
 tollito et condito, ne quaeras cum opus siet. eam
 pellem et far et salem et serpullum, haec omnia una conterito
 cum vino, dato bubus bibant omnibus. per aestatem
 boves aquam bonam et liquidam bibant semper curato: ut
 valeant refert.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="74"><milestone unit="section" n="1"/><p>Panem depsticium sic facito. manus mortariumque
+<div type="textpart" subtype="chapter" n="74"><milestone unit="section" n="1"/><p>Panem depsticium sic facito. manus mortariumque
 bene lavato. farinam in mortarium indito, aquae paulatim
 addito subigitoque pulchre. ubi bene subegeris, defingito
 coquitoque sub testu.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="75"><milestone unit="section" n="1"/><p>Libum hoc modo facito. casei P. II bene disterat in
+<div type="textpart" subtype="chapter" n="75"><milestone unit="section" n="1"/><p>Libum hoc modo facito. casei P. II bene disterat in
 mortario. ubi bene distriverit, farinae siligineae libra<add>m</add>
 aut, si voles tenerius esse, selibram similaginis <del>solum</del> eodem
 indito permiscetoque cum caseo bene. ovum unum
 addito et una permisceto bene. inde panem facito, folia
 subdito, in foco caldo sub testu coquito leniter.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="76"><milestone unit="section" n="1"/><p>Placentam sic facito. farinae siligineae L. II, unde
+<div type="textpart" subtype="chapter" n="76"><milestone unit="section" n="1"/><p>Placentam sic facito. farinae siligineae L. II, unde
 solum facias, in tracta farinae L. IIII et alicae primae L. II.
 alicam in aquam infundito. ubi bene mollis erit, in mortarium
 purum indito siccatoque bene. deinde manibus depsito.
@@ -1409,33 +1398,33 @@ pura, quae pateat P. I, ibi balteum ponito, folia laurea
 tracta addito singulatim, item linito usque adeo, donec omne
 caseum cum melle abusus eris. in summum tracta<del>n</del> singula
 indito, postea solum contrahito ornatoque focum
-&dagger; de ve primo temperatoque, tunc placentam inponito, testo
+† de ve primo temperatoque, tunc placentam inponito, testo
  caldo operito, pruna insuper et circum operito. videto ut
 bene et otiose percoquas. aperito, dum inspicias, bis aut
 ter. ubi cocta erit, eximito et melle unguito. haec erit
 placenta semodialis.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="77"><milestone unit="section" n="1"/><p> Spiram sic facito. quantum voles pro ratione, ita
+<div type="textpart" subtype="chapter" n="77"><milestone unit="section" n="1"/><p> Spiram sic facito. quantum voles pro ratione, ita
  uti placenta fit, eadem omnia facito, nisi alio modo fingito.
 in solo tracta cum melle oblinito bene. inde tamquam
 restim tractes facito, ita inponito in solo, simplicibus conpleto
 bene arte. cetera omnia, quasi placentam facias, facito
 coquitoque.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="78"><milestone unit="section" n="1"/><p> Scriblitam sic facito. in balteo tractis caseo ad
+<div type="textpart" subtype="chapter" n="78"><milestone unit="section" n="1"/><p> Scriblitam sic facito. in balteo tractis caseo ad
  eundem modum facito, uti placentam, sine melle.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="79"><milestone unit="section" n="1"/><p> Globos sic facito. caseum cum alica ad eundem
+<div type="textpart" subtype="chapter" n="79"><milestone unit="section" n="1"/><p> Globos sic facito. caseum cum alica ad eundem
 modum misceto. inde quantos voles facere facito. in a<add>h</add>enum
 caldum unguen indito. singulos aut binos coquito
  versatoque crebro duabus rudibus, coctos eximito, eos melle
 unguito, papaver infriato, ita ponito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="80"><milestone unit="section" n="1"/><p> Encytum ad eundem modum facito, uti globos, nisi
+<div type="textpart" subtype="chapter" n="80"><milestone unit="section" n="1"/><p> Encytum ad eundem modum facito, uti globos, nisi
 calicem pertusum cavum habeat. ita in unguen caldum
 fundito. honestum quasi spiram facito idque duabus rudibus
  vorsato praestatoque. item unguito coloratoque caldum
@@ -1445,22 +1434,22 @@ ne nimium. id cum melle aut cum mulso adponito.
 
 <pb id="p.43"/>
 
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="81"><milestone unit="section" n="1"/><p>Erneum sic facito tamquam placentam. eadem
+<div type="textpart" subtype="chapter" n="81"><milestone unit="section" n="1"/><p>Erneum sic facito tamquam placentam. eadem
 omnia indito, quae in placentam. id permisceto in alveo,
 id indito in irneam fictilem, eam demittito in aulam aheneam
 aquae calidae plenam. ita coquito ad ignem. ubi
 coctum erit, irneam confringito, ita ponito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="82"><milestone unit="section" n="1"/><p>Spaeritam sic facito, ita uti spiram, nisi sic fingito.
+<div type="textpart" subtype="chapter" n="82"><milestone unit="section" n="1"/><p>Spaeritam sic facito, ita uti spiram, nisi sic fingito.
 de tractis caseo melle spaeras pugnum altas facito. eas
 in solo conponito densas, eodem modo conponito atque
 spiram itemque coquito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="83"><milestone unit="section" n="1"/><p>Votum pro bubus, uti valeant, sic facito. Marti,
+<div type="textpart" subtype="chapter" n="83"><milestone unit="section" n="1"/><p>Votum pro bubus, uti valeant, sic facito. Marti,
 Silvano in silva interdius in capita singula boum votum
 facito. farris L. III et lardi P. IIII S et pulpae P. IIII S, vini
 S. III, id in <add>un</add>um vas liceto coicere, et vinum item in
@@ -1469,9 +1458,9 @@ liber licebit faciat. ubi res divina facta erit, statim ibidem
 consumito. mulier ad eam rem divinam ne adsit neve
 videat quo modo fiat. hoc votum in annos singulos, si
 voles, licebit vovere.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="84"><milestone unit="section" n="1"/><p>Savillum hoc modo facito. farinae selibram, casei
+<div type="textpart" subtype="chapter" n="84"><milestone unit="section" n="1"/><p>Savillum hoc modo facito. farinae selibram, casei
 P. II S una conmisceto quasi libum, mellis P. (??) et ovum
 unum. catinum fictile oleo unguito. ubi omnia bene conmiscueris,
 in catinum indito, catinum testo operito. videto
@@ -1479,9 +1468,9 @@ ut bene percocas medium, ubi altissimum est. ubi coctum
 erit, catinum eximito, melle unguito, papaver infriato, sub
 testum subde paulisper, postea eximito. ita pone cum catillo
 et lingula<del>s</del>.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="85"><milestone unit="section" n="1"/><p>Pultem Punicam sic coquito. libram alicae in
+<div type="textpart" subtype="chapter" n="85"><milestone unit="section" n="1"/><p>Pultem Punicam sic coquito. libram alicae in
 aquam indito, facito uti bene madeat. id infundito in
 alveum purum, eo casei recentis P. III, mellis P. S, ovum
 
@@ -1490,16 +1479,16 @@ alveum purum, eo casei recentis P. III, mellis P. S, ovum
 
 unum, omnia una permisceto bene. ita insipito in aulam
 novam.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="86"><milestone unit="section" n="1"/><p> Graneam triticeam sic facito. selibram tritici puri
+<div type="textpart" subtype="chapter" n="86"><milestone unit="section" n="1"/><p> Graneam triticeam sic facito. selibram tritici puri
 in mortarium purum indat, lavet bene corticemque deterat
  bene eluatque bene. postea in aulam indat et aquam puram
 cocatque. ubi coctum erit, lacte addat paulatim usque
 adeo, donec cremor crassus erit factus.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="87"><milestone unit="section" n="1"/><p> Amulum sic facito. siliginem purgato bene,
+<div type="textpart" subtype="chapter" n="87"><milestone unit="section" n="1"/><p> Amulum sic facito. siliginem purgato bene,
 postea in alveum indat, eo addat aquam bis in die. die
  decimo aquam exsiccato, exurgeto bene, in alveo puro
 misceto bene, facito tamquam faex fiat. id in linteum novum
@@ -1507,9 +1496,9 @@ indito, exprimito cremorem in patinam novam aut in
 mortarium. id omne ita facito et refricato denuo. eam
 patinam in sole ponito, arescat. ubi arebit, in aulam novam
  indito, inde facito cum lacte coquat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="88"><milestone unit="section" n="1"/><p> Salem candidum sic facito. amphoram defracto
+<div type="textpart" subtype="chapter" n="88"><milestone unit="section" n="1"/><p> Salem candidum sic facito. amphoram defracto
 collo puram inpleto aquae purae, in sole ponito. ibi fiscellam
 cum sale populari suspendito et quassato suppletoque
 identidem. id aliquotiens in die cotidie facito, usque
@@ -1520,9 +1509,9 @@ eam muriam in Iabella vel in patinas in sole ponito. usque
 adeo in sole habeto, donec concreverit. inde flos salis fiet.
  ubi nubilabitur et noctu sub tecto ponito; cotidie, cum sol
 erit, in sole ponito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="89"><milestone unit="section" n="1"/><p> Gallinas et anseres sic farcito. gallinas teneras,
+<div type="textpart" subtype="chapter" n="89"><milestone unit="section" n="1"/><p> Gallinas et anseres sic farcito. gallinas teneras,
 quae primum parient, concludat. polline vel farina hordeacia
 consparsa turundas faciat, eas in aquam intinguat,
  in os indat, paulatim cotidie addat: ex gula consideret,
@@ -1534,9 +1523,9 @@ quod satis sit. bis in die farciat et meridie bibere dato:
 
 ne plus aqua sita siet horam unam. eodem modo anserem
 alito, nisi prius dato bibere et bis in die, bis escam.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="90"><milestone unit="section" n="1"/><p>Palumbum recentem <add>sic farcito</add>. u<add>b</add>i prensus
+<div type="textpart" subtype="chapter" n="90"><milestone unit="section" n="1"/><p>Palumbum recentem <add>sic farcito</add>. u<add>b</add>i prensus
 erit, ei fabam coctam tostam primum dato, ex ore in eius
 os inflato, item aquam. hoc dies VII facito. postea fabam
 fresam puram et far purum facito et fabae tertia pars ut
@@ -1545,33 +1534,33 @@ id ubi excluseris, depsito bene, oleo manum unguito, primum
 pusillum, postea magis depses, oleo tangito depsitoque,
 dum poterit facere turundas. ex aqua dato, escam
 temperato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="91"><milestone unit="section" n="1"/><p>Aream sic facito. locum ubi facies confodito. postea
+<div type="textpart" subtype="chapter" n="91"><milestone unit="section" n="1"/><p>Aream sic facito. locum ubi facies confodito. postea
 amurca conspargito bene sinitoque conbibat. postea conminuito
 glebas bene. deinde coaequato et paviculis verberato.
 postea denuo amurca conspargito sinitoque arescat.
 si ita feceris, neque formicae nocebunt neque herbae nascentur.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="92"><milestone unit="section" n="1"/><p>Frumento ne noceat curculio neu mures tangant.
+<div type="textpart" subtype="chapter" n="92"><milestone unit="section" n="1"/><p>Frumento ne noceat curculio neu mures tangant.
 lutum de amurca facito, palearum paulum addito, sinito
 macerescant bene et subigito bene: eo granarium totum
 oblinito crasso luto. postea conspargito amurca omne quod
 lutaveris. ubi aruerit, eo frumentum refrigeratum condito:
 curculio non nocebit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="93"><milestone unit="section" n="1"/><p>Olea si fructum non feret, ablaqueato. postea
+<div type="textpart" subtype="chapter" n="93"><milestone unit="section" n="1"/><p>Olea si fructum non feret, ablaqueato. postea
 stramenta circumponito. postea amurcam cum aqua conmisceto
 aequas partes. deinde ad oleam circumfundito.
 ad arborem maxumam urnam conmixti sat est: ad minores
 arbores pro ratione indito. et idem hoc si facies ad arbores
 feraces, eae quoque meliores fient. ad eas stramenta
 ne addideris.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="94"><milestone unit="section" n="1"/><p>Fici uti grossos teneant, facito omnia quo modo
+<div type="textpart" subtype="chapter" n="94"><milestone unit="section" n="1"/><p>Fici uti grossos teneant, facito omnia quo modo
 
 
 
@@ -1580,9 +1569,9 @@ ne addideris.
 oleae, et hoc amplius, cum ver adpetet, terram adaggerato
 bene. si ita feceris, et grossi non cadent et fici scabrae
 non fient et multo feraciores erunt.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="95"><milestone unit="section" n="1"/><p> Convolvolus in vinia ne siet. amurcam condito,
+<div type="textpart" subtype="chapter" n="95"><milestone unit="section" n="1"/><p> Convolvolus in vinia ne siet. amurcam condito,
  puram bene facito, in vas aheneum indito congios II. postea
 igni leni coquito, rudicula agitato crebro usque adeo, dum
 fiat tam crassum quam mel. postea sumito bituminis tertiarium
@@ -1593,9 +1582,9 @@ caelo. nam si in tecto coquas, cum bitumen et sulpur additum
 est, excandescet. ubi erit tam crassum quam viscum,
 sinito frigescat. hoc vitem circum caput et sub brachia
 unguito: convolvolus non nascetur.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="96"><milestone unit="section" n="1"/><p> Oves ne scabrae fiant. amurcam condito, puram
+<div type="textpart" subtype="chapter" n="96"><milestone unit="section" n="1"/><p> Oves ne scabrae fiant. amurcam condito, puram
  bene facito, aquam <add>in qua</add> lupinus def<add>e</add>rverit et
 faecem de vino bono, inter se omnia conmisceto pariter.
 postea cum detonderis, unguito totas, sinito biduum aut
@@ -1604,13 +1593,13 @@ postea cum detonderis, unguito totas, sinito biduum aut
 sic feceris, neque scabrae fient et lanae plus et meliorem
 habebunt, et ricini non erunt molesti. eodem in omnes
 quadripedes utito, si scabrae erunt.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="97"><milestone unit="section" n="1"/><p> Amurca decocta axem unguito et lora et calciamenta
+<div type="textpart" subtype="chapter" n="97"><milestone unit="section" n="1"/><p> Amurca decocta axem unguito et lora et calciamenta
  et coria: omnia meliora facies.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="98"><milestone unit="section" n="1"/><p> Vestimenta ne tiniae tangant. amurcam decoquito
+<div type="textpart" subtype="chapter" n="98"><milestone unit="section" n="1"/><p> Vestimenta ne tiniae tangant. amurcam decoquito
 ad dimidium, ea unguito fundum arcae et extrinsecus
 et pedes et angulos. ubi ea adaruerit, vestimenta condito.
 <milestone unit="section" n="2"/> si ita feceris, tiniae non nocebunt. et item ligneam supellectilem
@@ -1623,41 +1612,41 @@ et pedes et angulos. ubi ea adaruerit, vestimenta condito.
 splendidior fiet. item ahenea omnia unguito, sed prius
 extergeto bene. postea cum unxeris, cum uti voles, extergeto.
 splendidior erit, et aerugo non erit molesta.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="99"><milestone unit="section" n="1"/><p>Fici aridae si voles ut<add>i</add> integrae sint, in vas
+<div type="textpart" subtype="chapter" n="99"><milestone unit="section" n="1"/><p>Fici aridae si voles ut<add>i</add> integrae sint, in vas
 fictile condito. id amurca decocta unguito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="100"><milestone unit="section" n="1"/><p>Oleum si in metretam novam inditurus eris, amurca, ita
+<div type="textpart" subtype="chapter" n="100"><milestone unit="section" n="1"/><p>Oleum si in metretam novam inditurus eris, amurca, ita
 uti est cruda, prius conluito agitatoque diu, ut bene conbibat.
 id si feceris, metreta oleum non bibet, et oleum
 melius faciet, et ipsa metreta firmior erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="101"><milestone unit="section" n="1"/><p>Virgas murteas si voles cum bacis servare et item aliut
+<div type="textpart" subtype="chapter" n="101"><milestone unit="section" n="1"/><p>Virgas murteas si voles cum bacis servare et item aliut
 genus quod vis, et si ramulos ficulneos voles cum foliis,
 inter se alligato, fasciculos facito, eos in amurcam demittito,
 supra stet amurca facito. sed ea quae demissurus eris
 sumito paulo acerbiora. vas, quo condideris, oblinito plane.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="102"><milestone unit="section" n="1"/><p>Si bovem aut aliam quamvis quadrupedem serpens momorderit,
+<div type="textpart" subtype="chapter" n="102"><milestone unit="section" n="1"/><p>Si bovem aut aliam quamvis quadrupedem serpens momorderit,
 melanthi acetabulum, quod medici vocant zmurnaeum,
 conterito in vini veteris hemina. id per nares indito
 et ad ipsum morsum stercus suillum adponito. et idem
 hoc, si usus <del>e</del>venerit, homini facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="103"><milestone unit="section" n="1"/><p>Boves uti valeant et curati bene sint, et qui fastidient
+<div type="textpart" subtype="chapter" n="103"><milestone unit="section" n="1"/><p>Boves uti valeant et curati bene sint, et qui fastidient
 cibum, uti magis cupide adpetant, pabulum quod dabis
 amurca spargito; primo paululum, dum consuescant, postea
 magis, et dato rarenter bibere conmixtam cum aqua aequabiliter.
 quarto quinto quoque die hoc sic facies. ita boves
 et corpore curatiores erunt, et morbus aberit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="104"><milestone unit="section" n="1"/><p>Vinum familiae per hiemem qui utatur. musti Q. X in
+<div type="textpart" subtype="chapter" n="104"><milestone unit="section" n="1"/><p>Vinum familiae per hiemem qui utatur. musti Q. X in
 dolium indito, aceti acris Q. II eodem infundito, sapae Q. II,
 <milestone unit="section" n="2"/>aquae dulcis Q. L. haec rude misceto ter in die dies quinque
 continuos. eo addito aquae marinae veteris sextarios
@@ -1670,9 +1659,9 @@ LXIIII et operculum in dolium inponito et oblinito <add>post</add>
 dies X. hoc vinum durabit tibi usque ad solstitium. siquid
 superfuerit post solstitium, acetum acerrimum et pulcherrimum
 erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="105"><milestone unit="section" n="1"/><p> Qui ager longe a mari aberit, ibi vinum Graecum sic
+<div type="textpart" subtype="chapter" n="105"><milestone unit="section" n="1"/><p> Qui ager longe a mari aberit, ibi vinum Graecum sic
  facito. musti Q. XX in aheneum aut plumbeum infundito,
 ignem subdito. ubi bullabit vinum, ignem subducito. ubi
 id vinum refrixerit, in dolium quadragenarium infundito.
@@ -1684,9 +1673,9 @@ siet. post dies XXX dolium oblinito. ad ver diffundito
 in amphoras. biennium in sole sinito positum esse.
 deinde in tectum conferto. hoc vinum deterius non erit
  quam Coum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="106"><milestone unit="section" n="1"/><p> Aquae marinae <add>concinnatio. aquae marinae</add> Q. I ex
+<div type="textpart" subtype="chapter" n="106"><milestone unit="section" n="1"/><p> Aquae marinae <add>concinnatio. aquae marinae</add> Q. I ex
 alto sumito, quo aqua dulcis non accedit. sesquilibram salis
 frigito, eodem indito et rude misceto usque adeo, donec
 ovum gallinaceum coctum natabit, desinito miscere. eodem
@@ -1694,9 +1683,9 @@ ovum gallinaceum coctum natabit, desinito miscere. eodem
 misceto probe. postea in vas picatum confundito et oblinito.
 siquid plus voles aquae marinae concinnare, pro
 portione ea omnia facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="107"><milestone unit="section" n="1"/><p> Quo labra doliorum circumlinas, ut bene odorata sint
+<div type="textpart" subtype="chapter" n="107"><milestone unit="section" n="1"/><p> Quo labra doliorum circumlinas, ut bene odorata sint
  et nequid viti in vinum accedat. sapae congios VI quam
 optimae infundito in aheneum aut in plumbeum et iris
 aridae contusae heminam et sertam Campanicam P. V bene
@@ -1709,9 +1698,9 @@ odoratam una cum iri contundas quam minutissime, per
 
 dimidium excoquas. ubi refrixerit, confundito in vas picatum
 bene odoratum et oblinito et utito in labra doliorum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="108"><milestone unit="section" n="1"/><p>Vinum si voles experiri duraturum sit necne, polentam
+<div type="textpart" subtype="chapter" n="108"><milestone unit="section" n="1"/><p>Vinum si voles experiri duraturum sit necne, polentam
 grandem dimidium acetabuli in caliculum novum indito
 et vini sextarium de eo vino quod voles experiri eodem
 infundito et inponito in carbones: facito bis aut ter
@@ -1719,31 +1708,31 @@ inferveat. tum id percolato, polentam abicito. <milestone unit="section" n="2"/>
 sub dio. postridie mane gustato. si id sapiet, quod
 in dolio est, scito duraturum: si subacidum erit, non
 durabit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="109"><milestone unit="section" n="1"/><p>Vinum asperum quod erit lene et suave si voles facere,
+<div type="textpart" subtype="chapter" n="109"><milestone unit="section" n="1"/><p>Vinum asperum quod erit lene et suave si voles facere,
 sic facito. de ervo farinam facito libras IIII et vini
 cyatos IIII conspargito sapa. postea facito laterculos. sinito
 conbibant noctem et diem. postea conmisceto cum eo vino
 in dolio et oblinito <add>post</add> dies LX. id vinum erit lene et
 suave et bono colore et bene odoratum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="110"><milestone unit="section" n="1"/><p>Odorem deteriorem demere vino. testam de tegula
+<div type="textpart" subtype="chapter" n="110"><milestone unit="section" n="1"/><p>Odorem deteriorem demere vino. testam de tegula
 crassam puram calfacito in igni bene. ubi calebit, eam picato,
 resticula alligato, testam demittito in dolium infimum
 leniter, sinito biduum oblitum dolium. si demptus erit odor
 deterior, id optime; si non, saepius facito, usque dum odorem
 malum dempseris.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="111"><milestone unit="section" n="1"/><p>Si voles scire, in vinum aqua addita sit necne, vasculum
+<div type="textpart" subtype="chapter" n="111"><milestone unit="section" n="1"/><p>Si voles scire, in vinum aqua addita sit necne, vasculum
 facito de materia hederacia. vinum id, quod putabis
 aquam habere, eo dem<del>m</del>ittito. si habebit aquam, vinum
 effluet, aqua manebit. nam non continet vinum vas hederaceum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="112"><milestone unit="section" n="1"/><p>Vinum Coum si voles facere, aquam ex alto marinam
+<div type="textpart" subtype="chapter" n="112"><milestone unit="section" n="1"/><p>Vinum Coum si voles facere, aquam ex alto marinam
 sumito mari tranquillo, cum ventus non erit, dies LXX ante
 vindemiam, quo aqua dulcis non perveniet. ubi hauseris
 de mari, in dolium infundito, nolito inplere, quadrantalibus
@@ -1769,9 +1758,9 @@ conprimito acina, ut conbibant aquam marinam. ubi inpleveris
  dolium, operculo operito, relinquito qua interspiret.
 ubi triduum praeterierit, eximito de dolio et calcato
 in torculario et id vinum condito in dolia lauta et pura et
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="113"><milestone unit="section" n="1"/><p> sicca. ut odoratum bene sit, sic facito. sumito testam
+<div type="textpart" subtype="chapter" n="113"><milestone unit="section" n="1"/><p> sicca. ut odoratum bene sit, sic facito. sumito testam
 picatam, eo prunam lenem indito, suffito serta et schoeno
  et palma, quam habent unguentarii, ponito in dolio et
 operito, ne odor exeat, antequam vinum indas. hoc facito
@@ -1784,9 +1773,9 @@ nimium, ansarum infimarum fini, et amphoras in sole ponito,
 ubi herba non siet, et amphoras operito, ne aqua
 accedat, et ne plus quadriennium in sole siveris. post
  quadriennium in cuneum conponito et instipa<add>to</add>.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="114"><milestone unit="section" n="1"/><p> Vinum si voles concinnare, ut alvum bonam faciat,
+<div type="textpart" subtype="chapter" n="114"><milestone unit="section" n="1"/><p> Vinum si voles concinnare, ut alvum bonam faciat,
 secundum vindemiam, ubi vites ablaqueantur, quantum
 putabis ei rei satis esse vini, tot vites ablaqueato et signato.
 
@@ -1802,9 +1791,9 @@ seorsum legito. si voles servare in vetustatem ad
 alvum movendam, servato, ne conmisceas cum cetero vino.
 de eo vino cyatum sumito et misceto aqua et bibito ante
 cenam. sine periculo alvum movebit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="115"><milestone unit="section" n="1"/><p>In vinum mustum veratri atri manipulum coicito in
+<div type="textpart" subtype="chapter" n="115"><milestone unit="section" n="1"/><p>In vinum mustum veratri atri manipulum coicito in
 amphoram. ubi satis efferverit, de vino manipulum eicito.
 id vinum servato ad alvum movendam.
 <milestone unit="section" n="2"/>Vinum ad alvum movendam concinnare. vites cum ablaqueabuntur,
@@ -1814,24 +1803,24 @@ et terram insuper inicito. per vindemiam de iis vitibus
 quod delegeris, seorsum servato, cyatum in ceteram
 potionem indito. alvum movebit et postridie perpurgabit
 sine periculo.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="116"><milestone unit="section" n="1"/><p>Lentim quo modo servari oporteat. laserpicium aceto
+<div type="textpart" subtype="chapter" n="116"><milestone unit="section" n="1"/><p>Lentim quo modo servari oporteat. laserpicium aceto
 diluito, permisceto lentim aceto laserpiciato et ponito in
 sole. postea lentim oleo perfricato, sinito arescat. ita integra
 servabitur recte.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="117"><milestone unit="section" n="1"/><p>Oleae albae quo modo condiantur. antequam nigrae
+<div type="textpart" subtype="chapter" n="117"><milestone unit="section" n="1"/><p>Oleae albae quo modo condiantur. antequam nigrae
 fiant, contundantur et in aquam deiciantur. crebro aquam
 mutet. deinde, ubi satis maceratae erunt, exprimat et in
 acetum coiciat et oleum addat, salis selibram in modium
 olearum. feniculum et lentiscum seorsum condat in acetum.
 si una admiscere voles, cito utito<del>r</del>. in orculam calcato.
 manibus siccis, cum uti voles, sumito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="118"><milestone unit="section" n="1"/><p>Oleam albam, quam secundum vindemiam uti voles,
+<div type="textpart" subtype="chapter" n="118"><milestone unit="section" n="1"/><p>Oleam albam, quam secundum vindemiam uti voles,
 
 
 
@@ -1839,45 +1828,45 @@ manibus siccis, cum uti voles, sumito.
 
 sic condito. musti tantundem addito, quantum aceti.
 cetera item condito ita, uti supra scriptum est.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="119"><milestone unit="section" n="1"/><p> Epityrum album nigrum variumque sic facito. ex
+<div type="textpart" subtype="chapter" n="119"><milestone unit="section" n="1"/><p> Epityrum album nigrum variumque sic facito. ex
 oleis albis nigris variisque nuculeos eicito. sic condito.
  concidito ipsas, addito oleum, acetum, coriandrum, cuminum,
 feniculum, rutam, mentam. in orculam condito, oleum
 supra siet. ita utito<del>r</del>.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="120"><milestone unit="section" n="1"/><p> Mustum si voles totum annum habere, in amphoram
+<div type="textpart" subtype="chapter" n="120"><milestone unit="section" n="1"/><p> Mustum si voles totum annum habere, in amphoram
 mustum indito et corticem oppicato, demittito in piscinam.
  post dies XXX eximito. totum annum mustum erit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="121"><milestone unit="section" n="1"/><p> Mustaceos sic facito. farinae siligineae modium unum
+<div type="textpart" subtype="chapter" n="121"><milestone unit="section" n="1"/><p> Mustaceos sic facito. farinae siligineae modium unum
 musto conspargito. anesum, cuminum, adipis P. II, casei
 libram, et de virga lauri deradito, eodem addito, et ubi
 definxeris, lauri folia subtus addito, cum coques.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="122"><milestone unit="section" n="1"/><p> Vinum concinnare, si lotium difficilius transibit. capreidam
+<div type="textpart" subtype="chapter" n="122"><milestone unit="section" n="1"/><p> Vinum concinnare, si lotium difficilius transibit. capreidam
  vel iunipirum contundito in pila, libram indito, in
 duobus congiis vini veteris in vase aheneo vel in plumbeo
 defervefacito. ubi refrixerit, in lagonam indito. id mane
 ieiunus sumito cyatum: proderit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="123"><milestone unit="section" n="1"/><p> Vinum ad isciacos sic facito. de iunipiro materiem
+<div type="textpart" subtype="chapter" n="123"><milestone unit="section" n="1"/><p> Vinum ad isciacos sic facito. de iunipiro materiem
  semipedem crassam concidito minutim. eam infervefacito
 cum congio vini veteris. ubi refrixerit, in lagonam confundito
 et postea id utito <del>vini</del> cyatum mane ieiunus:
 proderit.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="124"><milestone unit="section" n="1"/><p> Canes interdiu clausos esse oportet, ut noctu acriores
+<div type="textpart" subtype="chapter" n="124"><milestone unit="section" n="1"/><p> Canes interdiu clausos esse oportet, ut noctu acriores
  et vigilantiores sint.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="125"><milestone unit="section" n="1"/><p> Vinum murteum sic facito. murtam nigram arfacito
+<div type="textpart" subtype="chapter" n="125"><milestone unit="section" n="1"/><p> Vinum murteum sic facito. murtam nigram arfacito
 in umbra. ubi iam passa erit, servato ad vindemiam, in
 
 
@@ -1887,16 +1876,16 @@ in umbra. ubi iam passa erit, servato ad vindemiam, in
 urnam musti contundito murtae semodium, id oblinito. ubi
 desiverit fervere mustum, murtam eximito. id est ad alvum
 crudam et ad lateris dolorem et ad coeliacum.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="126"><milestone unit="section" n="1"/><p>Ad tormina, et si alvus non consistet, et si taeniae
+<div type="textpart" subtype="chapter" n="126"><milestone unit="section" n="1"/><p>Ad tormina, et si alvus non consistet, et si taeniae
 et lumbrici molesti erunt. XXX mala Punica acerba sumito,
 contundito, indito in urceum et vini nigri austeri congios
 III. vas oblinito. post dies XXX aperito et utito: ieiunus
 heminam bibito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="127"><milestone unit="section" n="1"/><p>Ad dyspepsiam et stranguriam mederi. malum
+<div type="textpart" subtype="chapter" n="127"><milestone unit="section" n="1"/><p>Ad dyspepsiam et stranguriam mederi. malum
 Punicum ubi florebit, conligito, tris minas in amphoram
 infundito, vini Q. I veteris addito et feniculi radicem puram
 contusam minam. oblinito amphoram et post dies XXX
@@ -1908,17 +1897,17 @@ conterito et mel coctum drachmam unam et vini sextarium
 origaniti. dato ieiuno, et puero pro aetate triobolum et vini
 heminam. supra pilam inscendat et saliat decies et
 deambulet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="128"><milestone unit="section" n="1"/><p>Habitationem delutare. terram quam maxime cretosam
+<div type="textpart" subtype="chapter" n="128"><milestone unit="section" n="1"/><p>Habitationem delutare. terram quam maxime cretosam
 vel rubricosam, eo amurcam infundito, paleas indito.
 sinito quadriduum fracescat. ubi bene fracuerit, rutro
 concidito. ubi concideris, delutato. ita neque aspergo
 nocebit, neque mures cava facient, neque herba nascetur,
 neque lutamenta scindent se.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="129"><milestone unit="section" n="1"/><p>Aream, ubi frumentum teratur, sic facito. confodiatur
+<div type="textpart" subtype="chapter" n="129"><milestone unit="section" n="1"/><p>Aream, ubi frumentum teratur, sic facito. confodiatur
 minute terra, amurca bene conspargatur et conbibat
 quam plurimum. conminuito terram et cylindro aut pavicula
 coaequato. ubi coaequata erit, neque formicae molestae
@@ -1927,20 +1916,20 @@ erunt, et cum pluerit, lutum non erit.
 
 <pb id="p.54"/>
 
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="130"><milestone unit="section" n="1"/><p> Codicillos oleagineos et cetera ligna amurca cruda
+<div type="textpart" subtype="chapter" n="130"><milestone unit="section" n="1"/><p> Codicillos oleagineos et cetera ligna amurca cruda
 perspargito et in sole ponito, perbibant bene. ita neque
 fumosa erunt et ardebunt bene.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="131"><milestone unit="section" n="1"/><p> Piro florente dapem pro bubus facito. postea verno
+<div type="textpart" subtype="chapter" n="131"><milestone unit="section" n="1"/><p> Piro florente dapem pro bubus facito. postea verno
  arare incipito. ea loca primum arato, quae rudecta harenosaque
 erunt. postea uti quaeque gravissima et aquosissima
 erunt, ita postremo arato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="132"><milestone unit="section" n="1"/><p> Dapem hoc modo fieri oportet. Iovi dapali culignam
+<div type="textpart" subtype="chapter" n="132"><milestone unit="section" n="1"/><p> Dapem hoc modo fieri oportet. Iovi dapali culignam
 vini quantam vis polluceto. eo die feriae bubus et bubulcis
  et qui dapem facient. cum pollucere oportebit, sic facies:
 'Iuppiter dapalis, quod tibi fieri oportet in domo familia
@@ -1951,9 +1940,9 @@ illace dape pollucenda est.' manus interluito, postea vinum
 daps Iovi assaria pecunia urna vini. Iovi caste profanato
 sua contagione. postea dape facta serito milium, panicum,
 alium, lentim.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="133"><milestone unit="section" n="1"/><p> Propagatio pomorum ceterarumque arborum. arboribus
+<div type="textpart" subtype="chapter" n="133"><milestone unit="section" n="1"/><p> Propagatio pomorum ceterarumque arborum. arboribus
  ab<add>s</add> terra pulli qui nati erunt, eos in terram deprimito,
 <milestone unit="section" n="2"/>extollito, uti radicem capere possint. inde, ubi
 tempus erit, effodito seritoque recte. ficum, oleam, malum
@@ -1975,9 +1964,9 @@ praecidito, cum quasillo serito. eo modo quod vis genus
 arborum facere poteris uti radices bene habeant. <milestone unit="section" n="4"/>item
 vitem in quasillum propagato terraque bene operito, anno
 post praecidito, cum qualo serito.
-<milestone unit="section" n="5"/></p></div1>
+<milestone unit="section" n="5"/></p></div>
 
-<div1 type="chapter" n="134"><milestone unit="section" n="1"/><p>Priusquam messim facies, porcam praecidaneam
+<div type="textpart" subtype="chapter" n="134"><milestone unit="section" n="1"/><p>Priusquam messim facies, porcam praecidaneam
 hoc modo fieri oportet. Cereri porca praecidanea porco
 femina, priusquam hasce fruges condas, far, triticum, hordeum,
 fabam, semen rapicium. t<del>h</del>ure vino Iano Iovi Iunoni
@@ -1998,9 +1987,9 @@ uti prius obmoveris. Iovi fer<del>c</del>tum obmoveto mactatoque
 item, uti prius feceris. item Iano vinum dato et Iovi vinum
 dato, item uti prius datum ob struem obmovendam
 et fertum libandum. postea Cereri exta et vinum dato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="135"><milestone unit="section" n="1"/><p>Romae tunicas, togas, saga, centones, sculponeas:
+<div type="textpart" subtype="chapter" n="135"><milestone unit="section" n="1"/><p>Romae tunicas, togas, saga, centones, sculponeas:
 Calibus et Minturnis cuculliones, ferramenta, falces, palas,
 ligones, secures, ornamenta, murices, catellas: Venafro palas.
 Suessae et in Lucanis plostra, treblae: Albae, Romae
@@ -2015,7 +2004,7 @@ Romanica optima erunt: vomeris indutilis optimus erit. trapeti
 Pompeis, Nolae ad Rufri maceriam: claves, clostra
 Romae: hamae, urnae oleariae, urcei aquarii, urnae vinariae,
  alia vasa ahenea Capuae, Nolae: fiscinae Campanicae
- &dagger; eame utiles sunt. <milestone unit="section" n="3"/>funes subductarios, spartum omne Capuae:
+ † eame utiles sunt. <milestone unit="section" n="3"/>funes subductarios, spartum omne Capuae:
 fiscinas Romanicas Suessae, Casino * optimae erunt
 Romae.
 Funem torculum siquis faciet, Casini L. Tunnius, Venafri
@@ -2049,29 +2038,29 @@ labra crassa digitos V, orbis altos P. III et digitos V, crassos
 et labrum P. I, labrum digitos V, orbis altos P. III digitos
 III, crassos P. I et digitos II. trapetum ubi arvectum erit,
 ubi statues, ibi accommodato concinnatoque.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="136"><milestone unit="section" n="1"/><p>Politionem quo pacto <add>partiario</add> dari oporteat.
+<div type="textpart" subtype="chapter" n="136"><milestone unit="section" n="1"/><p>Politionem quo pacto <add>partiario</add> dari oporteat.
 in agro Casinate et Venafro in loco bono parti octava corbi
 dividat, satis bono septima, tertio loco sexta; si granum
 modio dividet, parti quinta. in Venafro ager optimus nona
 parti corbi dividat. si communiter pisunt, qua ex parte
 politori pars est, eam partem in pistrinum politor. hordeum
 quinta modio, fabam quinta modio dividat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="137"><milestone unit="section" n="1"/><p>Vineam curandam partiario. bene curet fundum,
+<div type="textpart" subtype="chapter" n="137"><milestone unit="section" n="1"/><p>Vineam curandam partiario. bene curet fundum,
 arbustum, agrum frumentarium. partiario faenum et pabulum,
 quod bubus satis siet, qui illic sient. cetera omnia
 pro indiviso.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="138"><milestone unit="section" n="1"/><p>Boves feriis coniungere licet. haec licet facere:
-arvehant ligna, fabalia, frumentum, quod non &dagger; daturus
+<div type="textpart" subtype="chapter" n="138"><milestone unit="section" n="1"/><p>Boves feriis coniungere licet. haec licet facere:
+arvehant ligna, fabalia, frumentum, quod non † daturus
 erit. mulis, equis, asinis feriae nullae, nisi si in familia sunt.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="139"><milestone unit="section" n="1"/><p>Lucum conlucare Romano more sic oportet. porco
+<div type="textpart" subtype="chapter" n="139"><milestone unit="section" n="1"/><p>Lucum conlucare Romano more sic oportet. porco
 piaculo facito, sic verba concipito: 'si deus, si dea es,
 quoium illud sacrum est, uti tibi ius est porco piaculo facere
 illiusce sacri coercendi ergo harumque rerum ergo,
@@ -2079,9 +2068,9 @@ sive ego sive quis iussu meo fecerit, uti id recte factum
 siet, eius rei ergo te hoc porco piaculo inmolando bonas
 preces precor, uti sies volens propitius mihi domo familiaeque
 meae liberisque meis: haru<add>m</add>ce rerum ergo macte
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="140"><milestone unit="section" n="1"/><p>hoc porco piaculo inmolando esto'. si fodere voles,
+<div type="textpart" subtype="chapter" n="140"><milestone unit="section" n="1"/><p>hoc porco piaculo inmolando esto'. si fodere voles,
 
 
 
@@ -2091,9 +2080,9 @@ altero piaculo eodem modo facito, hoc amplius dicito:
 'operis faciundi causa'. dum opus, cotidie per partes facito.
 si intermiseris aut feriae publicae aut familiares intercesserint,
 altero piaculo facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="141"><milestone unit="section" n="1"/><p> Agrum lustrare sic oportet. impera suovitaurilia
+<div type="textpart" subtype="chapter" n="141"><milestone unit="section" n="1"/><p> Agrum lustrare sic oportet. impera suovitaurilia
  circumagi: 'cum divis volentibus quodque bene eveniat,
 mando tibi, Mani, uti illace suovitaurilia fundum agrum
 terramque meam quota ex parte sive circumagi sive circumferenda
@@ -2114,15 +2103,15 @@ inmolandis esto: Mars pater, eiusdem rei ergo macte
 cultro facito struem et fertum uti adsiet, inde obmoveto.
 ubi porcum inmolabis, agnum vitulumque, sic oportet:
  'eiusque rei ergo macte suovitaurilibus inmolandis esto'.
-&dagger; nominare vetat Martem neque agnum vitulumque. si
+† nominare vetat Martem neque agnum vitulumque. si
 minus in omnis litabit, sic verba concipito: 'Mars pater,
 siquid tibi in illisce suovitaurilibus l<add>act</add>entibus neque
 satisfactum est, te hisce suovitaurilibus piaculo'. si <add>in</add> uno
  duobusve dubitabit, sic verba concipito: 'Mars pater, quod
 tibi illoc porco neque satisfactum est, te hoc porco piaculo'.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="142"><milestone unit="section" n="1"/><p> Vilici officia quae sunt, quae dominus praecepit, ea
+<div type="textpart" subtype="chapter" n="142"><milestone unit="section" n="1"/><p> Vilici officia quae sunt, quae dominus praecepit, ea
 
 
 <pb id="p.59"/>
@@ -2132,9 +2121,9 @@ oportet, quo modoque cibaria, vestimenta familiae dari
 oportet, eadem uti curet faciatque moneo dominoque dicto
 audiens sit. hoc amplius, quo modo vilicam uti oportet
 et quo modo eae imperari oportet, uti adventu domini quae
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="143"><milestone unit="section" n="1"/><p>opus sunt parentur curenturque diligenter. vilicae
+<div type="textpart" subtype="chapter" n="143"><milestone unit="section" n="1"/><p>opus sunt parentur curenturque diligenter. vilicae
 quae sunt officia, curato faciat. si eam tibi dederit dominus
 uxorem, ea esto contentus. ea te metuat facito. ne
 nimium luxuriosa siet. vicinas aliasque mulieres quam
@@ -2155,9 +2144,9 @@ obrutas habeat. mala Scanti<del>ni</del>ana in doliis et alia quae
 condi solent et silvatica, haec omnia quotannis diligenter
 uti condita habeat. farinam bonam et far suptile sciat
 facere.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="144"><milestone unit="section" n="1"/><p>Oleam legendam hoc modo locare oportet. oleam
+<div type="textpart" subtype="chapter" n="144"><milestone unit="section" n="1"/><p>Oleam legendam hoc modo locare oportet. oleam
 cogito recte omnem arbitratu domini, aut quem custodem
 fecerit, aut cui olea venierit. oleam ne stringito neve verberato
 iniussu domini aut custodis. si adversus ea quis
@@ -2174,7 +2163,7 @@ qui eorum non ita iuraverit, quod is legerit omne, pro eo
 argentum nemo dabit neque debebitur. oleam cogi recte
 satis dato arbitratu L. Manli. scalae ita uti datae erunt,
  ita reddito, nisi quae vetustate fractae erunt. si non erunt
- reddet &dagger; eaeque arbitratu deducetur. <milestone unit="section" n="3"/>siquid redemptoris
+ reddet † eaeque arbitratu deducetur. <milestone unit="section" n="3"/>siquid redemptoris
 opera domino damni datum erit, resolvito: id viri boni
 arbitratu deducetur. legulos, quot opus erunt, praebeto et
 s<add>tr</add>ictores. si non praebuerit, quanti conductum erit aut
@@ -2192,12 +2181,12 @@ et faciunda nemo dabit neque debebitur ei qui non
 (??) V, olei puri p. VIIII, in tota oletate <del>(??) V</del> aceti Q. V. quod
 oleae salsae non acceperint, dum oleam legent, in modios
 singulos S. S. (??) <add>V</add> dabuntur.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="145"><milestone unit="section" n="1"/><p> Oleam faciundam hac lege oportet locare. facito
+<div type="textpart" subtype="chapter" n="145"><milestone unit="section" n="1"/><p> Oleam faciundam hac lege oportet locare. facito
  recte arbitratu domini aut custodis, qui id negotium curabit.
 si sex iugis vasis opus erit, facito. homines eos dato,
-qui placebunt aut custodi aut quis eam oleam emerit. &dagger; trapeti
+qui placebunt aut custodi aut quis eam oleam emerit. † trapeti
 facito. si operarii conducti erunt aut facienda locata
 
 
@@ -2217,15 +2206,15 @@ aut custos. siquid redemptoris opera domino damni datum
 erit, viri boni arbitratu deducetur. si vir<add>i</add>de<del>m</del> oleum
 opus siet, facito. accedet oleum et sale suae usioni quod
 satis siet, vasarium vict. II.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="146"><milestone unit="section" n="1"/><p>Oleam pendentem hac lege venire oportet. olea
+<div type="textpart" subtype="chapter" n="146"><milestone unit="section" n="1"/><p>Oleam pendentem hac lege venire oportet. olea
 pendens in fundo Venafro venibit. qui oleam emerit, amplius
 quam quanti emerit omnis pecuniae centesima accedet,
 praeconium praesens (??) L et oleum: romanici P. (??) D,
 viridis P. CC, oleae caducae (??) L, strictivae (??) X, modio
 oleario mensum dato, unguinis P. X. ponderibus modiisque
-domini dato &dagger; iri pri primae cotulas duas. <milestone unit="section" n="2"/>dies argento
+domini dato † iri pri primae cotulas duas. <milestone unit="section" n="2"/>dies argento
 ex K. Nov. mensum X oleae legendae faciendae quae locata
 est, et si emptor locarit, Idibus solvito. recte haec
 dari fierique satisque dari domino, aut cui iusserit, promittito
@@ -2244,15 +2233,15 @@ item pignori sunto.
 
 <pb id="p.62"/>
 
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="147"><milestone unit="section" n="1"/><p> Hac lege vinum pendens venire oportet. vinaceos
+<div type="textpart" subtype="chapter" n="147"><milestone unit="section" n="1"/><p> Hac lege vinum pendens venire oportet. vinaceos
 inlutos et faecem relinquito. locus vinis ad K. Octob. primas
 dabitur. si non ante ea exportaverit, dominus vino
 quid volet faciet. cetera lex, quae oleae pendenti.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="148"><milestone unit="section" n="1"/><p> Vinum in doliis hoc modo venire oportet. vini in
+<div type="textpart" subtype="chapter" n="148"><milestone unit="section" n="1"/><p> Vinum in doliis hoc modo venire oportet. vini in
  culleos singulos quadragenae et singulae urnae dabuntur.
 quod neque aceat neque muceat, id dabitur. in triduo
 proxumo viri boni arbitratu degustato. si non ita fecerit,
@@ -2264,9 +2253,9 @@ pro eo <del>dominus</del> re<del>m</del>solvito. si emptor postularit, dominus
 ius iurandum dabit verum fecisse. locus vinis ad K. Octobres
  primas dabitur. si ante non deportaverit, dominus
 vino quid volet faciet. cetera lex, quae oleae pendenti.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="149"><milestone unit="section" n="1"/><p> Qua lege pabulum hibernum venire oporteat. qua
+<div type="textpart" subtype="chapter" n="149"><milestone unit="section" n="1"/><p> Qua lege pabulum hibernum venire oporteat. qua
 vendas fini<del>s</del> dicito. pabulum frui occipito ex Kal. Septembribus.
 prato sicco decedat, ubi pirus florere coeperit:
  prato inriguo, ubi super inferque vicinus permittet, tum
@@ -2286,22 +2275,22 @@ satisfecerit aut delegarit, pecus et familia, quae illic erit,
 
 pigneri sunto. siquid de iis rebus controversiae erit, Romae
 iudicium fiat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="150"><milestone unit="section" n="1"/><p>Fructum ovium hac lege venire oportet. in singulas
+<div type="textpart" subtype="chapter" n="150"><milestone unit="section" n="1"/><p>Fructum ovium hac lege venire oportet. in singulas
 casei P. I S dimidium aridum, lacte feriis quod mulserit
 dimidium et praeterea lactis urnam unam: hisce legibus,
 agnus diem et noctem qui vixerit in fructum: et Kal. Iun.
 <milestone unit="section" n="2"/>emptor fructu decedat; si interkalatum erit, K. Mais. agnos
 XXX ne amplius promittat. oves quae non pepererint binae
-pro singulis in fructu cedent. &dagger; die lanam et agnos
+pro singulis in fructu cedent. † die lanam et agnos
 vendat menses X ab coactore releget. porcos serarios in
 oves denas singulos pascat. conductor duos menses pastorem
 praebeat. donec domino satisfecerit aut solverit, pignori
 esto.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="151"><milestone unit="section" n="1"/><p>Semen cupressi quo modo legi seri propagarique oporteat
+<div type="textpart" subtype="chapter" n="151"><milestone unit="section" n="1"/><p>Semen cupressi quo modo legi seri propagarique oporteat
 et quo pacto cupresseta seri oporteat, Minius Percennius
 Nolanus ad hunc modum monstravit. <milestone unit="section" n="2"/>semen cupressi
 Tarentinae per ver legi oportet; materiem, ubi hordeum
@@ -2329,30 +2318,30 @@ facito uti aquam addas. si herbae natae erunt, facito uti
 erit, purges. per aestatem ita <add>uti</add> dictum est fieri oportet,
 et ubi semen satum siet, stramentis operiri; ubi germinascere
 coeperit, tum demi.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="152"><milestone unit="section" n="1"/><p> De scopis virgeis, Q. A. M. Manlii monstraverunt.
+<div type="textpart" subtype="chapter" n="152"><milestone unit="section" n="1"/><p> De scopis virgeis, Q. A. M. Manlii monstraverunt.
  in diebus XXX, quibus vinum legeris, aliquotiens facito
 scopas virgeas ulmeas aridas, in asserculo alligato, eabus
 latera doliis intrinsecus usque bene perfricato, ne faex in
 lateribus adhaerescat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="153"><milestone unit="section" n="1"/><p> Vinum faecatum sic facito. fiscinas olearias Campanicas
+<div type="textpart" subtype="chapter" n="153"><milestone unit="section" n="1"/><p> Vinum faecatum sic facito. fiscinas olearias Campanicas
  duas illae rei habeto. eas faecis inpleto sub prelumque
 subdito exprimitoque.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="154"><milestone unit="section" n="1"/><p> Vinum emptoribus sine molestia quo modo admetiaris.
+<div type="textpart" subtype="chapter" n="154"><milestone unit="section" n="1"/><p> Vinum emptoribus sine molestia quo modo admetiaris.
 labrum culleare illae rei facito. id habeat ad summum
 ansas IIII, uti transferri possitur. id imum pertundito: ea
  fistulam subdito, uti opturarier recte possit: et ad summum,
 qua fini culleum capiet, pertundito. id in suggestu
 inter dolia positum habeto, uti in culleum de dolio vinum
 salire possit. id inpleto, postea obturato.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="155"><milestone unit="section" n="1"/><p> Per hiemem aquam de agro depelli oportet. in monte
+<div type="textpart" subtype="chapter" n="155"><milestone unit="section" n="1"/><p> Per hiemem aquam de agro depelli oportet. in monte
  fossas inciles puras habere oportet. prima autumnitate cum
 pulvis est, tum maxime ab aqua periculum est. cum pluere
 incipiet, familiam cum ferreis sarculisque exire oportet, incilia
@@ -2367,9 +2356,9 @@ perpluat, et signare carbone, cum desierit pluere, uti
 tegula mutetur. per segetem in frumentis aut in segete aut
 in fossis sicubi aqua constat aut aliquid aquae obstat, id
 emittere, patefieri removerique oportet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="156"><milestone unit="section" n="1"/><p>De brassica quod concoquit. brassica est quae omnibus
+<div type="textpart" subtype="chapter" n="156"><milestone unit="section" n="1"/><p>De brassica quod concoquit. brassica est quae omnibus
 holeribus antistat. eam esto vel coctam vel crudam.
 crudam si edes, in acetum intinguito. mirifice concoquit,
 alvum bonam facit, lotiumque ad omnes res salubre est.
@@ -2418,9 +2407,9 @@ omnem. eo addito oleum bene et salem et cumini paululum,
 infervefacito paulisper. postea inde iusculum frigidum
  sorbere et ipsam brassicam esse, uti quam primum
 excoquatur. cotidie id facito.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="157"><milestone unit="section" n="1"/><p> De brassica Pythagorea, quid in ea boni sit salubritatisque.
+<div type="textpart" subtype="chapter" n="157"><milestone unit="section" n="1"/><p> De brassica Pythagorea, quid in ea boni sit salubritatisque.
 principium te cognoscere oportet, quae genera
 brassicae sint et cuius modi naturam habeant. omnia ad
  salutem temperat conmutatque sese semper cum calore,
@@ -2505,7 +2494,7 @@ cura: expertum hoc est. item pueros pusillos si laves eo
 lotio, numquam debiles fient. et quibus oculi parum clari
  sunt, eo lotio inunguito, plus videbunt. si caput aut cervices
  dolent, eo lotio caldo lavito, desinent dolere. <milestone unit="section" n="11"/>et si
-mulier eo lotio locos fovebit, numquam &dagger; umseri fient, et
+mulier eo lotio locos fovebit, numquam † umseri fient, et
 fovere sic oportet: ubi in scutra fervefeceris, sub sellam
 supponito pertusam. eo mulier adsidat, operito, circum
  vestimenta eam dato.
@@ -2539,9 +2528,9 @@ radices polypi persanas facias. <milestone unit="section" n="16"/>auribus si par
 terito cum vino brassicam, sucum exprimito, in aurem intro
 tepidum instillato: cito te intelleges plus audire. depetigini
 spurcae brassicam opponito, sanam faciet et ulcus non faciet.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="158"><milestone unit="section" n="1"/><p>Alvum deicere hoc modo oportet, si vis bene tibi
+<div type="textpart" subtype="chapter" n="158"><milestone unit="section" n="1"/><p>Alvum deicere hoc modo oportet, si vis bene tibi
 deicere. sume tibi ollam, addito eo aquae sextarios sex
 et eo addito ungulam de perna. si ungulam non habebis,
 addito de perna frustum P. S quam minime pingue. ubi
@@ -2562,13 +2551,13 @@ eodem modo, deinde tertium: purgabis te bene. et si voles
 iis tot rebus quod scriptum est unum, quod eorum vis,
 alvum deicere potest. verum ea re tot res sunt, uti bene
 deicias, et suave est.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="159"><milestone unit="section" n="1"/><p> Intertrigini remedium. in viam cum ibis, apsinthi
+<div type="textpart" subtype="chapter" n="159"><milestone unit="section" n="1"/><p> Intertrigini remedium. in viam cum ibis, apsinthi
  Pontici surculum sub anulo habeto.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="160"><milestone unit="section" n="1"/><p> Luxum siquod est, hac cantione sanum fiet. harundinem
+<div type="textpart" subtype="chapter" n="160"><milestone unit="section" n="1"/><p> Luxum siquod est, hac cantione sanum fiet. harundinem
 prende tibi viridem P. IIII aut quinque longam, mediam
 diffinde, et duo homines teneant ad coxendices. incipe
 cantare <del>in alio s. f. moetas uaeta daries dardaries asiadarides
@@ -2580,9 +2569,9 @@ aut ad fracturam alliga, sanum fiet. et tamen cotidie cantato
  <del>in alio s. f. vel luxato. vel hoc modo, huat hauat huat
 ista pista sista dannabo dannaustra</del> et luxato vel hoc modo:
 'huat haut haut istasis tarsis ardannabou dannaustra'.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="161"><milestone unit="section" n="1"/><p> Asparagus quo modo seratur. locum subigere oportet
+<div type="textpart" subtype="chapter" n="161"><milestone unit="section" n="1"/><p> Asparagus quo modo seratur. locum subigere oportet
 bene, qui habeat umorem, aut locum crassum. ubi erit
  subactus, areas facito, ut possis dextra sinistraque sarire
 runcare, ne calcetur. cum areas deformabis, intervallum
@@ -2613,9 +2602,9 @@ sit ne minus pedes singulos inter radices asparagi.
 <del>e</del>vellito, sic circumfodito, ut facile vellere possis: caveto
 ne frangatur. stercus ovillum quam plurimum fac ingeras:
 id est optimum ad eam rem: aliut stercus herbas creat.
-</p></div1>
+</p></div>
 
-<div1 type="chapter" n="162"><milestone unit="section" n="1"/><p>Salsura pernarum et ofellae Puteolanae. pernas sallire
+<div type="textpart" subtype="chapter" n="162"><milestone unit="section" n="1"/><p>Salsura pernarum et ofellae Puteolanae. pernas sallire
 sic oportet in dolio aut in seria. cum pernas emeris,
 ungulas earum praecidito. salis Romaniensis moliti in singulas
 semodios. in fundo dolii aut seriae sale sternito,
@@ -2637,4 +2626,5 @@ bene, perunguito oleo, suspendito in fumo biduum. tertio
  die demito, perunguito oleo et aceto conmixto, suspendito
 in carnario. nec tinia nec vermes tangent.
 
-</p></div1></body></text></TEI.2>
+</p></div></div>
+</body></text></TEI>
