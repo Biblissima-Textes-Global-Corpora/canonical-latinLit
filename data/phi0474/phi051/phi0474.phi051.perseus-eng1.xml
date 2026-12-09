@@ -59,7 +59,7 @@
          </refsDecl>
             <refsDecl xml:id="CTS">
               <citeStructure match="/TEI/text/body" use="@xml:base">
-                <citeStructure unit="chapter" delim="." match=".//milestone[@unit='chapter']" use="@n"/>
+                <citeStructure unit="chapter" delim="." match=".//dap:self-closing(milestone[@unit='chapter'])" use="@n"/>
               </citeStructure>
             </refsDecl>
 </encodingDesc>

@@ -57,7 +57,7 @@
           <citeStructure match="/TEI/text/body" use="@xml:base">
             <citeStructure match="div1[@type='book']" use="@n" unit="book" delim=":">
               <citeStructure match="div2[@type='chapter']" use="@n" unit="chapter" delim=".">
-                <citeStructure match="p/milestone[@unit='section']" use="@n" unit="section" delim="." n="chunk"/>
+                <citeStructure match="p/dap:self-closing(milestone[@unit='section'])" use="@n" unit="section" delim="." n="chunk"/>
               </citeStructure>
             </citeStructure>
           </citeStructure>
